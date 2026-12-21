@@ -12,6 +12,22 @@ export type ChartCatalogItem = {
 
 export const chartCatalog: ChartCatalogItem[] = [
   {
+    path: "/charts/openalex-v2",
+    eyebrow: "OpenAlex · Annual series",
+    title: "作品与学科的年度变化 · V2",
+    description: "比较不同学科的作品增长、引用方向与结构熵，探索入向距离、幂律、作品路径和 CD5。",
+    source: "OpenAlex · 2026-10-14 快照回溯 · 1900–2026",
+    accent: "#08695b",
+  },
+  {
+    path: "/charts/openalex-foundations",
+    eyebrow: "OpenAlex · Foundations",
+    title: "基础统计 · 作品与学科引用",
+    description: "探索作品规模、度分布与学科引用，查阅历史增长和学科节点数。",
+    source: "OpenAlex Parquet · 2026 / Node & Edge Statistics · 1900–2022",
+    accent: "#087865",
+  },
+  {
     path: "/charts/openalex-concepts",
     externalUrl: openAlexOmniTreeUrl,
     eyebrow: "OpenAlex · Hierarchy",
@@ -21,18 +37,10 @@ export const chartCatalog: ChartCatalogItem[] = [
     accent: "#f05d23",
   },
   {
-    path: "/charts/openalex-node-edge",
-    eyebrow: "OpenAlex · Growth",
-    title: "Node & Edge Statistics",
-    description: "Compare annual nodes, edges, fields of study, and their connected-network subsets.",
-    source: "openAlex_nobook_notypenull",
-    accent: "#396afc",
-  },
-  {
     path: "/charts/openalex-entropy",
     eyebrow: "OpenAlex · Complexity",
     title: "Network Entropy",
-    description: "Explore degree, structural, normalized structural entropy, and network size by discipline.",
+    description: "Compare degree, structural and normalized structural entropy by discipline and direction.",
     source: "OpenAlex entropy snapshots",
     accent: "#8a4fff",
   },

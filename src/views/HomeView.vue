@@ -7,7 +7,8 @@ import ChartCard from "../components/ChartCard.vue";
 
 const ChartNotes = defineAsyncComponent(() => import("../components/ChartNotes.vue"));
 const featuredPaths = [
-  "/charts/openalex-concepts",
+  "/charts/openalex-v2",
+  "/charts/openalex-foundations",
   "/charts/openalex-entropy",
   "/charts/wikipedia-network",
   "/charts/wikipedia-structural-entropy",

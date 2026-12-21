@@ -1,6 +1,16 @@
 # Discipline Atlas
 
-Static, Cloudflare Pages-ready reproductions of research charts from `wiki.nikepai.com`. The catalog contains forty-two research entries spanning OpenAlex, Web of Science, Microsoft Academic Graph, and Wikipedia data; externally maintained projects are linked directly.
+Static, Cloudflare Pages-ready reproductions of research charts from `wiki.nikepai.com`. The catalog contains forty-three research entries spanning OpenAlex, Web of Science, Microsoft Academic Graph, and Wikipedia data; externally maintained projects are linked directly.
+
+## OpenAlex annual series (V2)
+
+Open the featured card on the home page or visit `/charts/openalex-v2`. The catalog and the foundations page also link to this view. The 20 charts use the 2026-10-14 snapshot, including the incomplete 2026 year. CD5 cohorts end in 2020. See the [chart definitions and examples](docs/openalex-v2-chart-coverage.md), [display precision](docs/openalex-v2-precision.md) and [static data build](docs/openalex-v2-static.md).
+
+Use Node 22.13+ or 24 and `npm ci`. The default build checks and expands the bundled Brotli parts offline into route-specific JSON. Allow 3 GiB of free space for the checkout and build, plus another 1.6 GB for the first dev run. No additional download or data environment variables are required. Run `npm run verify:v2` to check the bundled parts without writing any data.
+
+## OpenAlex 20261014-v1
+
+The `/charts/openalex-foundations` route combines independent snapshot views. The old node/edge URL selects historical growth. See the [historical field mapping and checks](docs/openalex-history.md). See the [plan](docs/openalex-plan.md), [catalog audit](docs/chart-inventory.md), [results and rebuild instructions](docs/openalex-results.md), and [operator schema](docs/openalex-operator-manifest.json). The historical API refresh scripts do not rebuild this version.
 
 ## Development
 

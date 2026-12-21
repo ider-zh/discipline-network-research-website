@@ -4,9 +4,10 @@ import { chartCatalog } from "../src/catalog";
 import { catalogMeta, datasetCount, datasetOrder, matchesCatalog } from "../src/catalogMeta";
 
 describe("chart catalog", () => {
-  it("contains forty-two unique static chart routes", () => {
-    expect(chartCatalog).toHaveLength(42);
-    expect(new Set(chartCatalog.map((chart) => chart.path)).size).toBe(42);
+  it("contains forty-three unique static chart routes", () => {
+    expect(chartCatalog).toHaveLength(43);
+    expect(chartCatalog.some(c => c.path === "/charts/openalex-v2")).toBe(true);
+    expect(new Set(chartCatalog.map((chart) => chart.path)).size).toBe(43);
     expect(chartCatalog.every((chart) => chart.path.startsWith("/charts/"))).toBe(true);
   });
 
