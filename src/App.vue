@@ -11,7 +11,8 @@ const showChartNote = computed(() => chartHasNote(route.path));
 </script>
 
 <template>
-  <div class="app-shell">
+  <RouterView v-if="route.meta.atlas" />
+  <div v-else class="app-shell">
     <header class="site-header">
       <RouterLink class="brand" to="/" @click="menuOpen = false">
         <span class="brand-mark"><Network :size="21" /></span>

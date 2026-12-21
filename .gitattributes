@@ -1,1 +1,2 @@
 datasets/openalex/**/*.br binary -delta
+public/data/openalex/precision-rc2/*.json -text

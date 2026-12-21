@@ -12,7 +12,7 @@
     "build:v2-preview": "vue-tsc -b && vite build --mode v2-preview --outDir dist-v2-preview && npm run validate:v2 -- --fixture --emit",
     "preview:v2": "vite preview --mode v2-preview --outDir dist-v2-preview --host 127.0.0.1",
     "preview": "vite preview",
-    "build": "vue-tsc -b && vite build && node scripts/openalex/static-v2.mjs build",
+    "build": "node scripts/openalex/precision.mjs && vue-tsc -b && vite build && node scripts/openalex/static-v2.mjs build",
     "test": "vitest run",
     "lint": "eslint .",
     "data:openalex-history": "node scripts/openalex/split-history.mjs",

@@ -16,7 +16,7 @@ export const root = auditMode
 // Bound memory when browsing the large triangular pair shards in a local audit.
 const recentPairs = new Map<string, Promise<Raw>>();
 const recentOther = new Map<string, Promise<Raw>>();
-function loadSeries(path: string) {
+export function loadSeries(path: string) {
   if (demoMode || path.endsWith("/network.json")) return loadJson<Raw>(path);
   const pair = path.includes("/pair/");
   const cache = pair ? recentPairs : recentOther;

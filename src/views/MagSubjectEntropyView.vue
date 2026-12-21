@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useArchiveText } from "../atlas/legacy/text";
+const tr=useArchiveText();
 import type { EChartsCoreOption } from "echarts/core";
 import { computed, onMounted, ref } from "vue";
 import { lineChartOption } from "../charting";
@@ -35,9 +37,9 @@ const option = computed<EChartsCoreOption | undefined>(() => subjects.value.leng
     <PageIntro eyebrow="Microsoft Academic Graph · Entropy" title="MAG Subject Entropy" description="回看 1900–2020 年主要学科网络的熵、平均度和规模变化。" />
     <ChartPanel :option="option" :loading="!subjects.length && !error" :error="error" source="MAGSubjectEntropy.json · upstream static snapshot">
       <template #controls>
-        <label class="control"><span>指标</span><select v-model="metric"><option value="E">标准熵</option><option value="e">熵</option><option value="d">平均度</option><option value="s">网络规模</option></select></label>
-        <label class="control"><span>方向</span><select v-model="direction"><option value="i">入度</option><option value="o">出度</option><option value="a">无向</option></select></label>
-        <label class="control grow"><span>学科（可搜索、多选）</span><SubjectTags v-model="selected" :options="subjects" /></label>
+        <label class="control"><span>{{ tr('指标') }}</span><select v-model="metric"><option value="E">{{ tr('标准熵') }}</option><option value="e">{{ tr('熵') }}</option><option value="d">{{ tr('平均度') }}</option><option value="s">{{ tr('网络规模') }}</option></select></label>
+        <label class="control"><span>{{ tr('方向') }}</span><select v-model="direction"><option value="i">{{ tr('入度') }}</option><option value="o">{{ tr('出度') }}</option><option value="a">{{ tr('无向') }}</option></select></label>
+        <label class="control grow"><span>{{ tr('学科（可搜索、多选）') }}</span><SubjectTags v-model="selected" :options="subjects" /></label>
       </template>
     </ChartPanel>
   </div>

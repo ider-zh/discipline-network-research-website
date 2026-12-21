@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useArchiveText } from "../atlas/legacy/text";
+const tr=useArchiveText();
 import Multiselect from "@vueform/multiselect";
 import "@vueform/multiselect/themes/default.css";
 
@@ -19,7 +21,7 @@ function updateModel(value: string[] | null) {
     :close-on-select="false"
     :can-deselect="model.length > 1"
     :can-clear="false"
-    :placeholder="placeholder ?? '输入学科名称筛选'"
+    :placeholder="placeholder ?? tr('输入学科名称筛选')"
     @update:model-value="updateModel"
   />
 </template>

@@ -1,0 +1,65 @@
+﻿original,dataset,topic,destination,zh,en,ja
+/charts/openalex-concepts,openalex,classification,/charts/openalex-concepts,主题与概念树,Topics & Concepts Tree (2026),トピック・概念ツリー
+/charts/openalex-foundations,openalex,growth,/charts/openalex-foundations,基础统计与历史序列 V1,Foundations & history V1,基礎統計と過去の推移 V1
+/charts/openalex-entropy,openalex,structure,/charts/openalex-entropy,历史网络熵,Network Entropy,従来のネットワークエントロピー
+/charts/wm-disruption,wos,disruption,/{lang}/charts/archive/wm-disruption,学科颠覆性,Disruption by Discipline,分野別の破壊性
+/charts/wikipedia-network,wikipedia,classification,/charts/wikipedia-network,学科关联树,Subject Connection Tree,分野関連ツリー
+/charts/wikipedia-article-count,wikipedia,growth,/charts/wikipedia-article-count,学科文章数,Article Count by Discipline,分野別記事数
+/charts/wikipedia-network-profile,wikipedia,growth,/charts/wikipedia-network-profile,网络概况,Network Profile,ネットワーク概要
+/charts/wikipedia-degree-entropy,wikipedia,structure,/charts/wikipedia-degree-entropy,度分布熵,Degree Distribution Entropy,次数分布エントロピー
+/charts/wikipedia-structural-entropy,wikipedia,structure,/charts/wikipedia-structural-entropy,结构熵,Structural Entropy,構造エントロピー
+/charts/mag-subject-entropy,mag,structure,/{lang}/charts/archive/mag-subject-entropy,学科熵,MAG Subject Entropy,分野エントロピー
+/charts/mag-citation-network,mag,citation,/{lang}/charts/archive/mag-citation-network,学科引文网络,Discipline Citation Network,分野引用ネットワーク
+/charts/mag-disruption-structure,mag,disruption,/{lang}/charts/archive/mag-disruption-structure,颠覆结构,Disruption Structure,破壊性の構造
+/charts/snapshots/mag-disruption-trend,mag,disruption,/{lang}/charts/archive/mag-disruption-trend,颠覆趋势,Disruption Trend by Year,破壊性の推移
+/charts/snapshots/mag-average-citations,mag,citation,/{lang}/charts/archive/mag-average-citations,年均引用,Average Citations by Year,年別平均引用数
+/charts/snapshots/mag-field-count,mag,classification,/{lang}/charts/archive/mag-field-count,年际学科数,Fields of Study by Year,年別分野数
+/charts/snapshots/mag-node-edge,mag,growth,/{lang}/charts/archive/mag-node-edge,节点与边增长,MAG Node & Edge Growth,頂点と辺の増加
+/charts/snapshots/mag-citation-half-life,mag,citation,/{lang}/charts/archive/mag-citation-half-life,引用衰减期,Citation Decay Period,引用半減期
+/charts/snapshots/mag-article-totals,mag,growth,/{lang}/charts/archive/mag-article-totals,分学科文章,MAG Articles by Discipline,分野別論文
+/charts/snapshots/mag-author-statistics,mag,content,/{lang}/charts/archive/mag-author-statistics,作者统计,MAG Author Statistics,著者統計
+/charts/snapshots/mag-zero-citation,mag,citation,/{lang}/charts/archive/mag-zero-citation,未被引论文,Uncited Papers,被引用ゼロ論文
+/charts/snapshots/wikipedia-self-citation,wikipedia,citation,/charts/snapshots/wikipedia-self-citation,学科自引,Discipline Self-Citation,分野内自己引用
+/charts/snapshots/wikipedia-core-scale,wikipedia,classification,/charts/snapshots/wikipedia-core-scale,核心学科规模,Core Discipline Scale,主要分野の規模
+/charts/snapshots/wm-network-scale,wos,growth,/{lang}/charts/archive/wm-network-scale,网络规模,WM Network Scale,ネットワーク規模
+/charts/snapshots/mag-top-cited-papers,mag,citation,/{lang}/charts/archive/mag-top-cited-papers,高被引论文,Top-Cited Papers by Year,高被引用論文
+/charts/snapshots/mag-reference-age,mag,citation,/{lang}/charts/archive/mag-reference-age,早期论文后续引用,Earlier Papers Cited Later,過去の論文への引用
+/charts/snapshots/wikipedia-global-evolution,wikipedia,growth,/charts/snapshots/wikipedia-global-evolution,全局演化,Wikipedia Global Evolution,全体の推移
+/charts/snapshots/wikipedia-article-length,wikipedia,content,/charts/snapshots/wikipedia-article-length,文章长度,Wikipedia Article Length,記事の長さ
+/charts/snapshots/wikipedia-words-links,wikipedia,content,/charts/snapshots/wikipedia-words-links,字数与外链,Words and Outbound Links,文字数と外部リンク
+/charts/snapshots/wikipedia-reference-patterns,wikipedia,citation,/charts/snapshots/wikipedia-reference-patterns,参考模式,Discipline Reference Patterns,参照パターン
+/charts/snapshots/wikipedia-disruption-filter,wikipedia,structure,/charts/snapshots/wikipedia-disruption-filter,筛选后的文章分布,Filtered Article Distribution,抽出後の記事分布
+/charts/snapshots/degree-distributions,cross,structure,/{lang}/charts/archive/degree-distributions,度分布,Degree Distributions,次数分布
+/charts/snapshots/mag-degree-exponent,mag,structure,/{lang}/charts/archive/mag-degree-exponent,度指数,MAG Degree Exponent,次数指数
+/charts/snapshots/mag-discipline-citation-flow,mag,citation,/{lang}/charts/archive/mag-discipline-citation-flow,学科引文流,Discipline Citation Flow,分野間の引用流
+/charts/snapshots/discipline-dependency,cross,citation,/{lang}/charts/archive/discipline-dependency,学科依赖,Discipline Dependency,分野依存関係
+/charts/snapshots/wikipedia-category-half-life,wikipedia,classification,/charts/snapshots/wikipedia-category-half-life,类别半衰期,Category Half-Life,カテゴリ半減期
+/charts/snapshots/wikipedia-top-articles,wikipedia,content,/charts/snapshots/wikipedia-top-articles,热门文章,Top Wikipedia Articles,人気記事
+/charts/snapshots/mag-small-world,mag,distance,/{lang}/charts/archive/mag-small-world,小世界网络,MAG Small-World Network,スモールワールド
+/charts/snapshots/wikipedia-directed-distance,wikipedia,distance,/charts/snapshots/wikipedia-directed-distance,学科有向距离,Directed Discipline Distance,分野間有向距離
+/charts/snapshots/mag-distance-bubbles,mag,distance,/{lang}/charts/archive/mag-distance-bubbles,学科距离气泡图,Discipline Distance Bubbles,分野間距離バブル
+/charts/snapshots/mag-distance-network,mag,distance,/{lang}/charts/archive/mag-distance-network,距离网络,MAG Distance Network,距離ネットワーク
+/charts/snapshots/mag-self-citation-ranking,mag,citation,/{lang}/charts/archive/mag-self-citation-ranking,不同排名深度自引,Self-Citation by Ranking Depth,順位別自己引用
+/charts/snapshots/mag-reference-age-average,mag,citation,/{lang}/charts/archive/mag-reference-age-average,平均参考年龄,Average Reference Age,参考文献の平均年齢
+/charts/openalex-v2#works,openalex,growth,/{lang}/charts/openalex/works,累计作品,Cumulative works,累積研究成果数
+/charts/openalex-v2#links,openalex,growth,/{lang}/charts/openalex/links,累计引用,Cumulative citations,累積引用数
+/charts/openalex-v2#added,openalex,growth,/{lang}/charts/openalex/added,年度新增,Annual additions,年間増加数
+/charts/openalex-v2#types,openalex,growth,/{lang}/charts/openalex/types,分类型累计作品,Works by type,種類別累積成果数
+/charts/openalex-v2#coverage,openalex,classification,/{lang}/charts/openalex/coverage,学科覆盖,Discipline coverage,分野付与状況
+/charts/openalex-v2#classified,openalex,classification,/{lang}/charts/openalex/classified,可分类引用,Classifiable citations,分類可能な引用数
+/charts/openalex-v2#population,openalex,classification,/{lang}/charts/openalex/population,学科作品,Works by discipline,分野別成果数
+/charts/openalex-v2#internal,openalex,citation,/{lang}/charts/openalex/internal,学科内引用,Within-discipline citations,分野内引用数
+/charts/openalex-v2#degree,openalex,citation,/{lang}/charts/openalex/degree,跨学科邻居,Discipline degree,分野間次数
+/charts/openalex-v2#weight,openalex,citation,/{lang}/charts/openalex/weight,跨学科引用权重,Citation strength,分野間引用重み
+/charts/openalex-v2#flows,openalex,citation,/{lang}/charts/openalex/flows,学科间引用,Citation flows,分野間引用
+/charts/openalex-v2#overlap,openalex,classification,/{lang}/charts/openalex/overlap,共同归属作品,Discipline overlap,分野の重なり
+/charts/openalex-v2#gd,openalex,distance,/{lang}/charts/openalex/gd,入向 Google 距离,Inbound Google distance,被引用元に基づく Google 距離
+/charts/openalex-v2#entropy,openalex,structure,/{lang}/charts/openalex/entropy,一维结构熵,Structural entropy,一次元構造エントロピー
+/charts/openalex-v2#normalized,openalex,structure,/{lang}/charts/openalex/normalized,归一化结构熵,Normalized entropy,正規化構造エントロピー
+/charts/openalex-v2#bands,openalex,structure,/{lang}/charts/openalex/bands,作品入度与出度分布,Work degree distribution,成果の入次数と出次数の分布
+/charts/openalex-v2#power,openalex,structure,/{lang}/charts/openalex/power,入度与出度幂律,Degree power law,次数のべき乗則
+/charts/openalex-v2#reach,openalex,distance,/{lang}/charts/openalex/reach,作品可达率,Reachability,到達率
+/charts/openalex-v2#hops,openalex,distance,/{lang}/charts/openalex/hops,作品可达平均距离,Mean reachable distance,到達可能な平均距離
+/charts/openalex-v2#cd,openalex,disruption,/{lang}/charts/openalex/cd,作品 CD5 与逐科均值,CD5 by publication cohort,出版年別の CD5
+/charts/openalex-node-edge,openalex,growth,/charts/openalex-foundations?view=growth
+/charts/openalex-entropy?metric=nodes,openalex,growth,/charts/openalex-foundations?view=size

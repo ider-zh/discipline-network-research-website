@@ -1,0 +1,689 @@
+.atlas {
+  --ink: #132f38;
+  --paper: #f7f6ef;
+  --green: #00665b;
+  --rule: #c8d1ca;
+  --rust: #a64225;
+  --serif: "Iowan Old Style", Georgia, "Songti SC", "Yu Mincho", serif;
+  min-height: 100vh;
+  border-top: 5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    14px/1.55 "Segoe UI",
+    "Yu Gothic",
+    "Microsoft YaHei",
+    sans-serif;
+}
+.atlas a {
+  text-decoration: none;
+}
+.atlas a:hover {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.atlas :focus-visible {
+  outline: 2px solid #bb572a;
+  outline-offset: 2px;
+}
+.atlas .mast,
+.atlas .end,
+.mast nav,
+.languages,
+.brandmark,
+.mast nav a,
+.reader .bar,
+.reader button,
+.reader label,
+.reader .controls,
+.reader .rank,
+.fields,
+.shelf,
+.result,
+.reader .read {
+  display: flex;
+  align-items: center;
+}
+.atlas .mast,
+.atlas .end {
+  padding: 0 3.2vw;
+  border-bottom: 1px solid var(--rule);
+  min-height: 65px;
+  gap: 4vw;
+  background: #fffef9;
+}
+.brandmark {
+  font: bold 25px var(--serif);
+  letter-spacing: -1px;
+  gap: 10px;
+}
+.mast nav {
+  gap: 27px;
+}
+.mast nav a {
+  gap: 6px;
+}
+.languages {
+  margin-left: auto;
+  font-size: 13px;
+  gap: 12px;
+}
+.languages a,
+.mast nav a {
+  padding: 8px 2px;
+  border-bottom: 2px solid transparent;
+}
+.mast .active {
+  border-color: var(--green);
+  color: var(--green);
+  font-weight: bold;
+}
+.mast kbd {
+  padding: 0 6px;
+  border: 1px solid var(--rule);
+  font-size: 12px;
+}
+.atlas .end {
+  justify-content: space-between;
+  border-top: 1px solid var(--rule);
+  font-size: 12px;
+  color: #4e6568;
+}
+.directory {
+  max-width: 1120px;
+  min-height: 70vh;
+  padding: 50px 4vw;
+  margin: auto;
+}
+.directory h1,
+.reader h1 {
+  font: 700 clamp(30px, 3vw, 46px) / 1.16 var(--serif);
+  letter-spacing: -0.035em;
+  margin: 14px 0 10px;
+}
+.atlas .folio {
+  font:
+    600 12px "Segoe UI",
+    sans-serif;
+  letter-spacing: 0.12em;
+  color: var(--rust);
+}
+.directory .fields,
+.shelf {
+  margin: 24px 0;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.directory input,
+.directory select,
+.shelf a,
+.reader select,
+.reader dialog input:not([type="checkbox"]) {
+  min-width: 0;
+  max-width: 100%;
+  background: #fffefa;
+  color: inherit;
+  border: 1px solid #b2c3ba;
+  padding: 10px;
+}
+.directory input {
+  flex: 1;
+  min-width: min(300px, 100%);
+}
+.shelf .current {
+  color: white;
+  background: var(--green);
+}
+.directory .count {
+  padding: 14px 0;
+  border-bottom: 2px solid var(--ink);
+  font-weight: bold;
+}
+.directory .result {
+  display: grid;
+  grid-template-columns: 20% 1fr 26px;
+  gap: 3%;
+  padding: 21px 4px;
+  border-bottom: 1px solid var(--rule);
+  color: #445b60;
+}
+.directory .result:hover {
+  background: #e7eee8;
+  text-decoration: none;
+}
+.result span {
+  color: var(--green);
+  font-weight: 600;
+}
+.result small {
+  display: block;
+  color: #586d6b;
+  font-weight: 400;
+  margin-top: 3px;
+}
+.result h2 {
+  font: 600 22px var(--serif);
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+.reader {
+  display: grid;
+  grid-template-columns: clamp(210px, 17vw, 275px) minmax(0, 1fr);
+  max-width: 1990px;
+  margin: auto;
+  min-height: 80vh;
+}
+.reader.collapsed {
+  display: block;
+}
+.reader.collapsed aside,
+.reader .touch,
+.atlas:has(.reader.focus) .mast,
+.reader.focus .intro,
+.reader.focus .controls,
+.reader.focus .method,
+.reader.focus .desk {
+  display: none;
+}
+.reader article {
+  min-width: 0;
+  padding: 24px clamp(22px, 2.6vw, 56px) 48px;
+}
+.reader aside {
+  border-right: 1px solid var(--rule);
+  background: #f1f1e9;
+  padding: 26px 16px;
+  max-height: 100dvh;
+  overflow: auto;
+  position: sticky;
+  top: 0;
+}
+.reader aside h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  color: #546969;
+  margin: 18px 6px 5px;
+}
+.reader aside a {
+  display: flex;
+  gap: 9px;
+  align-items: baseline;
+  padding: 6px 7px;
+  font-size: 13px;
+}
+.reader aside a small {
+  font: italic 12px Georgia;
+  color: #657774;
+}
+.reader aside .here {
+  font-weight: 700;
+  background: #dceae1;
+  border-left: 3px solid var(--green);
+  color: var(--green);
+}
+.reader button {
+  background: none;
+  border: 0;
+  padding: 4px;
+  color: inherit;
+  gap: 6px;
+  cursor: pointer;
+  justify-content: center;
+  line-height: 1.35;
+  font-size: 13px;
+}
+.reader button:hover {
+  color: var(--green);
+  background: #eaf1eb;
+}
+.reader .bar {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.reader .right,
+.reader .quick {
+  margin-left: auto;
+}
+.reader .intro {
+  margin: 0 0 16px;
+  color: #405b61;
+}
+.reader .controls {
+  border-block: 1px solid var(--rule);
+  margin: 15px 0;
+  padding: 9px 0;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+}
+.reader label {
+  gap: 7px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.reader input {
+  accent-color: var(--green);
+  margin: 0;
+}
+.reader input[type="checkbox"] {
+  height: 16px;
+  width: 16px;
+  flex-shrink: 0;
+}
+.reader .controls label:last-child {
+  margin-left: auto;
+}
+.reader select {
+  font-size: 13px;
+  padding: 6px 9px;
+}
+.reader .actions {
+  margin-bottom: 10px;
+}
+.reader .actions button,
+.reader dialog button,
+.reader .legend .bar button {
+  border: 1px solid #b5c4ba;
+  padding: 7px 10px;
+  background: #fffefa;
+}
+.reader .actions button:hover {
+  border-color: var(--green);
+}
+.reader button.primary,
+.reader button.primary:hover {
+  background: var(--ink);
+  color: white;
+}
+.reader button.accent,
+.reader button.accent:hover {
+  background: var(--green);
+  color: white;
+  font-weight: 600;
+}
+.reader .sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(318px, 32%, 460px);
+  margin: 12px 0;
+  background: #fffefa;
+  border-block: 2px solid var(--ink);
+  align-items: start;
+}
+.reader .canvas {
+  padding: 16px 18px 10px;
+  position: sticky;
+  top: 0;
+  min-width: 0;
+  z-index: 2;
+  background: #fffefa;
+}
+.reader .guide,
+.reader .caption,
+.reader .source,
+.reader .detail {
+  font-size: 12px;
+  color: #52696b;
+}
+.reader .guide .right,
+.reader .warn {
+  color: var(--rust);
+}
+.reader .warn {
+  margin: 12px 0;
+}
+.reader .read {
+  font-size: 12px;
+  color: var(--green);
+  min-height: 33px;
+}
+.reader .read strong {
+  font: bold 18px Georgia;
+}
+.reader .read button {
+  text-decoration: underline;
+}
+.reader input[type="range"] {
+  width: 100%;
+  cursor: ew-resize;
+}
+.reader .empty {
+  min-height: 225px;
+  text-align: center;
+}
+.reader .empty button {
+  margin: auto;
+}
+.reader .legend {
+  border-left: 1px solid var(--rule);
+  padding: 10px 0 4px 12px;
+  min-width: 0;
+}
+.reader .legend .bar {
+  margin: 0 11px 7px 0;
+}
+.reader .legend .bar button {
+  padding: 5px 10px;
+}
+.reader .legend .bar strong {
+  font: 600 26px Georgia;
+  letter-spacing: -0.04em;
+}
+.reader .legend button.right {
+  font-weight: bold;
+  color: var(--green);
+  border: none;
+}
+.reader .rank {
+  border-top: 1px solid #dbe1da;
+  min-height: 38px;
+}
+.reader .pick {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+  text-align: left;
+  overflow-wrap: anywhere;
+  min-height: 35px;
+  gap: 6px;
+}
+.reader .pick span {
+  line-height: 1.15;
+}
+.reader .pick svg {
+  flex-shrink: 0;
+}
+.reader .pick em {
+  min-width: 18px;
+  text-align: center;
+  color: #57696a;
+  font: italic 13px Georgia;
+}
+.reader .pick b {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  max-width: 49%;
+}
+.reader .hot {
+  background: #e4eee8;
+}
+.reader .off .pick {
+  color: #637474;
+  text-decoration: line-through;
+}
+.reader .eye {
+  color: #567370;
+  min-width: 32px;
+  min-height: 34px;
+}
+.reader .table {
+  max-height: 430px;
+  overflow: auto;
+}
+.reader table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.reader th,
+.reader td {
+  font: 13px "Segoe UI";
+  padding: 5px 8px;
+  text-align: right;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+.reader th {
+  background: #e4eee8;
+  position: sticky;
+  top: 0;
+}
+.reader td:first-child {
+  background: #f6f6ef;
+  position: sticky;
+  left: 0;
+}
+.reader .method {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: 6%;
+  margin: 20px 0;
+  font-size: 14px;
+}
+.reader .method a {
+  display: block;
+  border-bottom: 1px solid var(--rule);
+  padding: 7px 0;
+}
+.reader .method h3,
+.reader h2 {
+  font: 600 21px var(--serif);
+  margin: 12px 0;
+}
+.reader .equation {
+  overflow: auto;
+  background: #e8eee8;
+  padding: 13px;
+}
+.reader summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 600;
+}
+.reader dialog {
+  border: none;
+  border-top: 5px solid var(--green);
+  background: #fffefa;
+  padding: 20px;
+  width: min(560px, 93vw);
+  max-height: 92dvh;
+  color: inherit;
+}
+.reader dialog::backdrop {
+  background: #102c3bc4;
+}
+.reader .checks {
+  max-height: 43vh;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 12px;
+  margin: 12px 0;
+}
+.reader .checks label {
+  min-height: 40px;
+  border-top: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+  padding: 5px 0;
+}
+.reader dialog input:not([type="checkbox"]) {
+  width: 100%;
+  margin-bottom: 12px;
+}
+@media (max-width: 1160px) {
+  .reader,
+  .reader.collapsed {
+    display: block;
+  }
+  .reader .touch {
+    display: flex;
+  }
+  .reader .desk,
+  .reader aside {
+    display: none;
+  }
+  .reader aside.drawer {
+    display: block;
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100dvh;
+    width: min(300px, 85vw);
+    z-index: 12;
+  }
+  .reader .scrim {
+    position: fixed;
+    inset: 0;
+    background: #102c3ba8;
+    z-index: 11;
+    width: 100%;
+  }
+  .reader aside .folio {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 860px) {
+  .reader .sheet {
+    display: block;
+  }
+  .reader .legend {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    padding: 6px 7px;
+  }
+  .reader .canvas {
+    padding: 11px 9px 4px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .reader .method {
+    display: block;
+  }
+  .reader .controls label:last-child,
+  .reader .quick {
+    margin-left: 0;
+  }
+  .reader .rank {
+    min-height: 34px;
+  }
+  .reader article {
+    padding: 14px 2.8vw;
+  }
+  .atlas .mast {
+    gap: 14px;
+  }
+  .mast nav {
+    gap: 14px;
+  }
+  .brandmark {
+    font-size: 21px;
+  }
+}
+@media (max-width: 700px) {
+  .atlas .mast {
+    flex-wrap: wrap;
+    gap: 0 8px;
+    padding: 5px 13px;
+  }
+  .brandmark {
+    font-size: 19px;
+    gap: 5px;
+  }
+  .brandmark svg {
+    width: 29px;
+  }
+  .mast nav {
+    width: 100%;
+    order: 3;
+    justify-content: space-between;
+  }
+  .languages {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .mast nav a {
+    font-size: 13px;
+    padding: 4px 0;
+  }
+  .reader h1 {
+    font-size: 27px;
+    margin: 8px 0;
+  }
+  .reader .intro {
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+  .reader .controls {
+    margin: 8px 0;
+    gap: 6px 12px;
+  }
+  .reader .controls label:last-child {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .reader label,
+  .reader select,
+  .reader button {
+    font-size: 12px;
+  }
+  .reader .actions button {
+    padding: 6px;
+  }
+  .reader .bar {
+    gap: 5px;
+  }
+  .reader .quick {
+    width: 100%;
+  }
+  .reader .quick .accent {
+    margin-right: auto;
+  }
+  .reader .folio {
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+  .reader .pick {
+    gap: 4px;
+  }
+  .reader .pick b {
+    max-width: 45%;
+  }
+  .reader .guide {
+    font-size: 11px;
+  }
+  .reader .table {
+    max-height: 230px;
+  }
+  .reader .sheet:has(table) .canvas {
+    position: static;
+  }
+  .reader .sheet {
+    margin-top: 6px;
+  }
+  .directory {
+    padding: 22px 14px;
+  }
+  .directory .result {
+    grid-template-columns: minmax(0, 1fr) 22px;
+    gap: 8px;
+  }
+  .result span {
+    grid-column: 1/-1;
+  }
+  .result small {
+    display: inline;
+    margin-left: 12px;
+  }
+  .result h2 {
+    font-size: 19px;
+  }
+  .directory select {
+    width: 100%;
+  }
+  .atlas .end {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .reader .detail {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+  .reader .controls select {
+    max-width: 65%;
+  }
+}
+@media (max-height: 570px) {
+  .reader .canvas {
+    position: static;
+  }
+}
