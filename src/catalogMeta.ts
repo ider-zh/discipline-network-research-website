@@ -34,7 +34,9 @@ export function catalogMeta(chart: ChartCatalogItem): CatalogMeta {
   if (/Web of Science|\bWM\b/i.test(text)) datasets.push("Web of Science");
   const normalizedDatasets: DatasetTag[] = datasets.length ? datasets : ["Cross-dataset"];
   const topics = topicRules.filter(([, pattern]) => pattern.test(text)).map(([topic]) => topic);
-  const resolvedTopics: TopicTag[] = topics.length ? topics : ["网络关系"];
+  const resolvedTopics: TopicTag[] = chart.path === "/charts/openalex-v2"
+    ? ["增长规模", "引用行为", "熵与复杂度", "网络关系", "幂律分布", "颠覆性"]
+    : topics.length ? topics : ["网络关系"];
 
   let kind: ChartKind = "时间序列";
   if (/concepts|hierarchy/i.test(text)) kind = "层次树";

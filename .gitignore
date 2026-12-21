@@ -1,5 +1,8 @@
 node_modules/
+.openalex-cache/
+evidence/
 dist/
+dist-v2-preview/
 .DS_Store
 *.local
 .env

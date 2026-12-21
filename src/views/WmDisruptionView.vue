@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useArchiveText } from "../atlas/legacy/text";
+const tr=useArchiveText();
 import type { EChartsCoreOption } from "echarts/core";
 import { computed, onMounted, ref } from "vue";
 import ChartPanel from "../components/ChartPanel.vue";
@@ -47,8 +49,8 @@ const option = computed<EChartsCoreOption | undefined>(() => {
     <PageIntro eyebrow="Web of Science · Evolution" title="Disruption by Discipline" description="比较不同学科逐年的平均颠覆度，或切换到进入联通网络的论文数量。" />
     <ChartPanel :option="option" :loading="!Object.keys(tables).length && !error" :error="error" source="WM annual disruption and connected-paper aggregates">
       <template #controls>
-        <label class="control"><span>图表</span><select v-model="mode"><option value="papers">联通 Paper 数</option><option value="disruption">平均颠覆度</option></select></label>
-        <label class="control grow"><span>学科（可搜索、多选）</span><SubjectTags v-model="selected" :options="subjects" /></label>
+        <label class="control"><span>{{ tr('图表') }}</span><select v-model="mode"><option value="papers">{{ tr('联通 Paper 数') }}</option><option value="disruption">{{ tr('平均颠覆度') }}</option></select></label>
+        <label class="control grow"><span>{{ tr('学科（可搜索、多选）') }}</span><SubjectTags v-model="selected" :options="subjects" /></label>
       </template>
     </ChartPanel>
   </div>

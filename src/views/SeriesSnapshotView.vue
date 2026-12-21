@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useArchiveText } from "../atlas/legacy/text";
+const tr=useArchiveText();
 import type { EChartsCoreOption } from "echarts/core";
 import { computed, ref, watch } from "vue";
 import { useRoute } from "vue-router";
@@ -105,10 +107,10 @@ const option = computed<EChartsCoreOption | undefined>(() => {
     <ChartPanel :option="option" :loading="!bundle && !error" :error="error" :source="bundle?.source ?? 'legacy API static export'">
       <template v-if="bundle" #controls>
         <label v-for="dimension in bundle.dimensions" :key="dimension.key" class="control">
-          <span>{{ dimension.label }}</span>
-          <select v-model="selections[dimension.key]"><option v-for="item in dimension.options" :key="item.value" :value="item.value">{{ item.label }}</option></select>
+          <span>{{ tr(dimension.label) }}</span>
+          <select v-model="selections[dimension.key]"><option v-for="item in dimension.options" :key="item.value" :value="item.value">{{ tr(item.label) }}</option></select>
         </label>
-        <label v-if="showSeriesSelector" class="control grow"><span>系列（可搜索、多选）</span><SubjectTags v-model="selectedSubjects" :options="subjects" /></label>
+        <label v-if="showSeriesSelector" class="control grow"><span>{{ tr('系列（可搜索、多选）') }}</span><SubjectTags v-model="selectedSubjects" :options="subjects" /></label>
       </template>
     </ChartPanel>
   </div>

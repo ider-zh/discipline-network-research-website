@@ -1,0 +1,207 @@
+{
+  "version": "20261014-v1",
+  "manifest": "5abb166c4ae115f8aac56021dbc1eed823e044b48406af146537485fba7f03cc",
+  "tables": {
+    "works": {
+      "files": "full/works/*.parquet",
+      "rows": 464765485,
+      "schema": {
+        "wid": "BIGINT",
+        "y": "INTEGER",
+        "type": "VARCHAR",
+        "in_degree": "INTEGER",
+        "out_degree": "INTEGER",
+        "raw_in": "INTEGER",
+        "raw_out": "INTEGER",
+        "active_year": "INTEGER"
+      }
+    },
+    "edges": {
+      "files": "full/edges/*.parquet",
+      "rows": 2966455580,
+      "schema": {
+        "src": "BIGINT",
+        "dst": "BIGINT"
+      }
+    },
+    "projection": {
+      "files": "projection/*.parquet",
+      "rows": 464765485,
+      "schema": {
+        "wid": "BIGINT",
+        "y": "INTEGER",
+        "type": "VARCHAR",
+        "refs": "BIGINT[]",
+        "declared": "INTEGER",
+        "c0": "BIGINT[]",
+        "c1": "BIGINT[]",
+        "concept_n": "BIGINT",
+        "f": "INTEGER[]",
+        "s": "INTEGER[]",
+        "t": "INTEGER[]",
+        "pt": "INTEGER"
+      }
+    },
+    "c1": {
+      "files": "members/c1.parquet",
+      "rows": 895646098,
+      "schema": {
+        "wid": "BIGINT",
+        "label_id": "BIGINT"
+      }
+    },
+    "f": {
+      "files": "members/f.parquet",
+      "rows": 750278053,
+      "schema": {
+        "wid": "BIGINT",
+        "label_id": "INTEGER"
+      }
+    },
+    "s": {
+      "files": "members/s.parquet",
+      "rows": 1044297926,
+      "schema": {
+        "wid": "BIGINT",
+        "label_id": "INTEGER"
+      }
+    },
+    "c0": {
+      "files": "members/c0.parquet",
+      "rows": 935179121,
+      "schema": {
+        "wid": "BIGINT",
+        "label_id": "BIGINT"
+      }
+    },
+    "disciplines": {
+      "files": "tables/disciplines.parquet",
+      "rows": 581,
+      "schema": {
+        "l": "INTEGER",
+        "k": "INTEGER",
+        "id": "BIGINT",
+        "name": "VARCHAR",
+        "works": "BIGINT",
+        "indegree": "BIGINT",
+        "outdegree": "BIGINT",
+        "incoming": "BIGINT",
+        "outgoing": "BIGINT",
+        "within_weight": "BIGINT"
+      }
+    },
+    "degree": {
+      "files": "tables/degree.parquet",
+      "rows": 47598,
+      "schema": {
+        "direction": "VARCHAR",
+        "degree": "INTEGER",
+        "works": "BIGINT"
+      }
+    },
+    "annual": {
+      "files": "tables/annual.parquet",
+      "rows": 594,
+      "schema": {
+        "yr": "INTEGER",
+        "added": "BIGINT",
+        "added_edges": "DOUBLE",
+        "activated": "BIGINT",
+        "proxyAdded": "DOUBLE",
+        "proxyEdges": "DOUBLE",
+        "rawEdges": "DOUBLE",
+        "nodes": "DOUBLE",
+        "edges": "DOUBLE",
+        "active_nodes": "DOUBLE",
+        "proxy_nodes": "DOUBLE",
+        "proxy_edges": "DOUBLE",
+        "internal_edges": "DOUBLE"
+      }
+    },
+    "annual_labels": {
+      "files": "tables/annual_labels.parquet",
+      "rows": 2376,
+      "schema": {
+        "layer": "VARCHAR",
+        "yr": "INTEGER",
+        "observed": "BIGINT",
+        "covered": "BIGINT"
+      }
+    },
+    "flows": {
+      "files": "tables/flows.parquet",
+      "rows": 145106,
+      "schema": {
+        "l": "BIGINT",
+        "src": "BIGINT",
+        "dst": "BIGINT",
+        "weight": "BIGINT"
+      }
+    },
+    "types": {
+      "files": "tables/types.parquet",
+      "rows": 25,
+      "schema": {
+        "type": "VARCHAR",
+        "works": "BIGINT",
+        "incoming": "BIGINT",
+        "outgoing": "BIGINT"
+      }
+    },
+    "domains": {
+      "files": "domains.parquet",
+      "rows": 4,
+      "schema": {
+        "id": "VARCHAR",
+        "display_name": "VARCHAR"
+      }
+    },
+    "subfields": {
+      "files": "subfields.parquet",
+      "rows": 252,
+      "schema": {
+        "id": "VARCHAR",
+        "display_name": "VARCHAR",
+        "parent": "VARCHAR"
+      }
+    },
+    "fields": {
+      "files": "fields.parquet",
+      "rows": 26,
+      "schema": {
+        "id": "VARCHAR",
+        "display_name": "VARCHAR",
+        "parent": "VARCHAR"
+      }
+    },
+    "concepts": {
+      "files": "concepts.parquet",
+      "rows": 65026,
+      "schema": {
+        "id": "VARCHAR",
+        "display_name": "VARCHAR",
+        "level": "INTEGER",
+        "parents": "VARCHAR[]"
+      }
+    },
+    "topics": {
+      "files": "topics.parquet",
+      "rows": 4516,
+      "schema": {
+        "id": "VARCHAR",
+        "display_name": "VARCHAR",
+        "parent": "VARCHAR",
+        "field_id": "VARCHAR"
+      }
+    }
+  },
+  "exports": {
+    "c1.json": "39ed75ad4fd24f3c0a07b4ce6f4922ac33e193b6834f857680959703df68b657",
+    "f.json": "519139008df47f68097b7d3cf88630ee66476b664968c0a687a1403d2e7958bd",
+    "annual.json": "62aa0524ff78b190f5127a669661dded29ac35269733c21b5f58adb7f0c789ee",
+    "s.json": "d78d2ad316ed80fa849e5b87224e82bd96638236bedc99f1dae2971068427c8a",
+    "c0.json": "c3702c9580278ae1f91cc8b64b19680255b8cfaf6fe0cde7acdfd49503625fc6",
+    "degree.json": "36630ada3d25fb368350e488c14ddd6d5df2e79ac579dbcca716772dbd19c519",
+    "summary.json": "00d90e686a42a7b15b88e1e2ab5ebda7d57b7445b0815d6bc6780cce273013ef"
+  }
+}

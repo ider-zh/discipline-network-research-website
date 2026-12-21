@@ -1,0 +1,26 @@
+{
+  "snapshot": "20261014",
+  "version": "20261014-v2-rc2",
+  "archives": {
+    "bfs.tgz": [
+      104573,
+      "1628388ae8992e76174eac17dd14ded9d7063f3fe5ae343a48dcfd8b0c8a06bf"
+    ],
+    "core.tgz": [
+      46791598,
+      "6aa23a03cec9f0e15c1fdc043722554ffdd4ecacc70ca2e479349e20bfcca913"
+    ],
+    "pairs.tgz": [
+      463111033,
+      "236735181cde50ac6616f35b2a4b3c66a0def53862ad9deab2c015d67db900bf"
+    ],
+    "bands.tgz": [
+      9630999,
+      "f26aba98afe6e9c21853c578127193dbe715fbec9e1e40b7897d7bea82d0057e"
+    ],
+    "exact.tgz": [
+      107805968,
+      "0e1c2d0654e338c862f21a46a332881a4dee0fe525b9e8bccbc0865f53c7de6f"
+    ]
+  }
+}

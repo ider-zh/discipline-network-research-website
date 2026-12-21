@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useArchiveText } from "../atlas/legacy/text";
+const tr=useArchiveText();
 import type { EChartsCoreOption } from "echarts/core";
 import { computed, onMounted, ref } from "vue";
 import ChartPanel from "../components/ChartPanel.vue";
@@ -86,9 +88,9 @@ const option = computed<EChartsCoreOption | undefined>(() => {
     <PageIntro eyebrow="MAG · Citation Network" title="Discipline Citation Network" description="按年份和引用方向查看 MAG 学科间关系；拖动节点、滚轮缩放，悬停可突出相邻连接。" />
     <ChartPanel :option="option" :loading="loading" :error="error || (!selected.length ? '请至少选择一个学科' : '')" source="MAG 2016/2017 node and directed-edge snapshots" tall>
       <template #controls>
-        <label class="control"><span>年份</span><select v-model="year" @change="loadEdges"><option value="2016">2016</option><option value="2017">2017</option></select></label>
-        <label class="control"><span>引用方向</span><select v-model="direction" @change="loadEdges"><option value="linksin">linksin · 被引用</option><option value="linksout">linksout · 引用</option></select></label>
-        <label class="control grow"><span>学科（可搜索、多选）</span><SubjectTags v-model="selected" :options="subjects" /></label>
+        <label class="control"><span>{{ tr('年份') }}</span><select v-model="year" @change="loadEdges"><option value="2016">2016</option><option value="2017">2017</option></select></label>
+        <label class="control"><span>{{ tr('引用方向') }}</span><select v-model="direction" @change="loadEdges"><option value="linksin">{{ tr('linksin · 被引用') }}</option><option value="linksout">{{ tr('linksout · 引用') }}</option></select></label>
+        <label class="control grow"><span>{{ tr('学科（可搜索、多选）') }}</span><SubjectTags v-model="selected" :options="subjects" /></label>
       </template>
     </ChartPanel>
   </div>

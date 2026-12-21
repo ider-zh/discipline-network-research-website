@@ -1,0 +1,533 @@
+[
+  {
+    "id": "works",
+    "category": 0,
+    "titles": [
+      "累计作品",
+      "Cumulative works",
+      "累積研究成果数"
+    ],
+    "keys": [
+      "nodes"
+    ],
+    "units": [
+      "w"
+    ],
+    "aliases": "节点 规模 nodes publication 成果数",
+    "notes": [
+      "截至年末的去重作品，含孤立点与早期存量。",
+      "Distinct works published through year end, including isolates and earlier stock.",
+      "年末までの成果を重複なく集計。孤立点と過去分も含む。"
+    ],
+    "related": [
+      "links",
+      "added",
+      "population"
+    ]
+  },
+  {
+    "id": "links",
+    "category": 0,
+    "titles": [
+      "累计引用",
+      "Cumulative citations",
+      "累積引用数"
+    ],
+    "keys": [
+      "edges"
+    ],
+    "units": [
+      "e"
+    ],
+    "aliases": "边 edges references 文献参照",
+    "notes": [
+      "引用从施引指向被引，两端均发表后计入，去自环和同向重复。",
+      "Count each citing-to-cited edge once after both works appear. Exclude self-loops.",
+      "引用元から引用先へ。両端が公表済みの辺を数え、自己ループと重複を除く。"
+    ],
+    "related": [
+      "works",
+      "added",
+      "classified"
+    ]
+  },
+  {
+    "id": "added",
+    "category": 0,
+    "titles": [
+      "年度新增",
+      "Annual additions",
+      "年間増加数"
+    ],
+    "keys": [
+      "addedNodes",
+      "addedEdges"
+    ],
+    "units": [
+      "w",
+      "e"
+    ],
+    "aliases": "增长 growth 増加",
+    "notes": [
+      "当年末减上年末。1900 年扣除 1899 年末存量。",
+      "Subtract the previous year-end total, using 1899 as the first baseline.",
+      "前年末からの増分。初年は1899年末が基準。"
+    ],
+    "related": [
+      "works",
+      "links",
+      "population"
+    ]
+  },
+  {
+    "id": "types",
+    "category": 0,
+    "titles": [
+      "分类型累计作品",
+      "Works by type",
+      "種類別累積成果数"
+    ],
+    "keys": [
+      "article",
+      "review"
+    ],
+    "units": [
+      "w"
+    ],
+    "aliases": "文献类型 document type 文献種類",
+    "notes": [
+      "按类型 k 累计计数。未出现的类型按导出约定计零。",
+      "Count type k cumulatively. Absent types count as zero.",
+      "種類 k の累積件数。未出現の種類はゼロ。"
+    ],
+    "related": [
+      "works",
+      "coverage",
+      "population"
+    ]
+  },
+  {
+    "id": "coverage",
+    "category": 1,
+    "titles": [
+      "学科覆盖",
+      "Discipline coverage",
+      "分野付与状況"
+    ],
+    "keys": [
+      "covered",
+      "multi"
+    ],
+    "units": [
+      "w"
+    ],
+    "aliases": "标签 多归属 multilabel 分野分類",
+    "notes": [
+      "某层至少命中 r 个不同标签的作品数，未分类作品仍在全网。",
+      "Works with at least r distinct labels at this level. Unclassified works remain in the network.",
+      "同じ階層で異なるラベルが r 個以上の成果数。未分類も全体に含む。"
+    ],
+    "related": [
+      "population",
+      "overlap",
+      "classified"
+    ]
+  },
+  {
+    "id": "classified",
+    "category": 1,
+    "titles": [
+      "可分类引用",
+      "Classifiable citations",
+      "分類可能な引用数"
+    ],
+    "keys": [
+      "classified"
+    ],
+    "units": [
+      "e"
+    ],
+    "aliases": "覆盖 引用 分类 labelled",
+    "notes": [
+      "两端都命中本层标签的引用。每条作品边只计一次。",
+      "Each citation counts once if both works have labels at this level.",
+      "両端に同じ階層のラベルがある引用を1回だけ数える。"
+    ],
+    "related": [
+      "links",
+      "flows",
+      "coverage"
+    ]
+  },
+  {
+    "id": "population",
+    "category": 1,
+    "titles": [
+      "学科作品",
+      "Works by discipline",
+      "分野別成果数"
+    ],
+    "keys": [
+      "nodes",
+      "addedNodes"
+    ],
+    "units": [
+      "w"
+    ],
+    "aliases": "跨学科比较 数量 compare disciplines 分野間比較",
+    "notes": [
+      "一部作品可计入多科，同一科只计一次。",
+      "A work counts once in each assigned discipline. Do not sum disciplines.",
+      "複数分野に属する成果を各分野で1回ずつ数える。単純合計不可。"
+    ],
+    "related": [
+      "works",
+      "internal",
+      "coverage"
+    ]
+  },
+  {
+    "id": "internal",
+    "category": 2,
+    "titles": [
+      "学科内引用",
+      "Within-discipline citations",
+      "分野内引用数"
+    ],
+    "keys": [
+      "within",
+      "addedEdges"
+    ],
+    "units": [
+      "e"
+    ],
+    "aliases": "对角线 internal diagonal 自分野",
+    "notes": [
+      "两端均属 A 的引用，保留矩阵对角线。",
+      "Count citations with both ends in A. This is the matrix diagonal.",
+      "両端が A に属する引用。行列の対角成分を残す。"
+    ],
+    "related": [
+      "flows",
+      "population",
+      "weight"
+    ]
+  },
+  {
+    "id": "degree",
+    "category": 2,
+    "titles": [
+      "跨学科邻居",
+      "Discipline degree",
+      "分野間次数"
+    ],
+    "keys": [
+      "inDegree",
+      "outDegree"
+    ],
+    "units": [
+      "d"
+    ],
+    "aliases": "跨学科比较 入度 出度 分野間比較",
+    "notes": [
+      "出度数被引学科，入度数施引学科。排除自身。",
+      "Count distinct other disciplines cited or citing, excluding A itself.",
+      "他分野への引用先数と他分野からの引用元数。自身を除く。"
+    ],
+    "related": [
+      "weight",
+      "flows",
+      "internal"
+    ]
+  },
+  {
+    "id": "weight",
+    "category": 2,
+    "titles": [
+      "跨学科引用权重",
+      "Citation strength",
+      "分野間引用重み"
+    ],
+    "keys": [
+      "inWeight",
+      "outWeight"
+    ],
+    "units": [
+      "e"
+    ],
+    "aliases": "跨学科比较 权重 weight 分野間比較",
+    "notes": [
+      "按引用方向累加不同学科之间的全计数，排除内引。",
+      "Sum full-counted cross-discipline citations in one direction, excluding internal edges.",
+      "分野内引用を除き、分野間の引用を方向別に全数集計。"
+    ],
+    "related": [
+      "degree",
+      "flows",
+      "internal"
+    ]
+  },
+  {
+    "id": "flows",
+    "category": 2,
+    "titles": [
+      "学科间引用",
+      "Citation flows",
+      "分野間引用"
+    ],
+    "keys": [
+      "forward",
+      "reverse"
+    ],
+    "units": [
+      "e"
+    ],
+    "aliases": "跨学科比较 学科对 引文流 comparison 分野間比較",
+    "notes": [
+      "按两端标签组合全计，箭头由施引指向被引。",
+      "Each label pair counts in full. Arrows point from citing to cited discipline.",
+      "両端のラベルの全組合せを集計。矢印は引用元から引用先へ。"
+    ],
+    "related": [
+      "gd",
+      "weight",
+      "overlap"
+    ]
+  },
+  {
+    "id": "overlap",
+    "category": 1,
+    "titles": [
+      "共同归属作品",
+      "Discipline overlap",
+      "分野の重なり"
+    ],
+    "keys": [
+      "overlap"
+    ],
+    "units": [
+      "w"
+    ],
+    "aliases": "重叠 交集 intersection 分野間比較",
+    "notes": [
+      "同时归属两个学科的作品数。",
+      "Count works assigned to both disciplines.",
+      "両方の分野に属する成果を数える。"
+    ],
+    "related": [
+      "gd",
+      "coverage",
+      "population"
+    ]
+  },
+  {
+    "id": "gd",
+    "category": 3,
+    "titles": [
+      "入向 Google 距离",
+      "Inbound Google distance",
+      "被引用元に基づく Google 距離"
+    ],
+    "keys": [
+      "distance"
+    ],
+    "units": [
+      "i"
+    ],
+    "aliases": "GD 入向距离 学科距离 共同引用 跨学科比较 normalized google distance 分野間距離 被引用距離",
+    "notes": [
+      "两个学科被多大程度上相同的作品引用？其他条件相同时，距离越小，共同来源越多。",
+      "How much do citing works overlap? A smaller distance means more shared sources, all else equal.",
+      "両分野を引用する成果はどれだけ共通しているか。他の条件が同じなら距離が小さいほど共通の引用元が多い。"
+    ],
+    "related": [
+      "overlap",
+      "flows",
+      "reach"
+    ]
+  },
+  {
+    "id": "entropy",
+    "category": 4,
+    "titles": [
+      "一维结构熵",
+      "Structural entropy",
+      "一次元構造エントロピー"
+    ],
+    "keys": [
+      "H"
+    ],
+    "units": [
+      "b"
+    ],
+    "aliases": "结构熵 complexity 复杂度 構造エントロピー",
+    "notes": [
+      "忽略方向合并互引，p 为节点度占总度的比例，仅计正度。",
+      "Merge reciprocal edges. p is each positive degree divided by total degree.",
+      "相互引用をまとめて無向化。正の次数の総次数に対する比が p。"
+    ],
+    "related": [
+      "normalized",
+      "bands",
+      "degree"
+    ]
+  },
+  {
+    "id": "normalized",
+    "category": 4,
+    "titles": [
+      "归一化结构熵",
+      "Normalized entropy",
+      "正規化構造エントロピー"
+    ],
+    "keys": [
+      "Hnorm"
+    ],
+    "units": [
+      "i"
+    ],
+    "aliases": "标准化 复杂度 complexity 正規化",
+    "notes": [
+      "除以正度节点数的对数。少于两个正度节点无定义。",
+      "Divide by log₂ of positive-degree node count. Undefined below two.",
+      "正の次数を持つ頂点数の対数で割る。2点未満は未定義。"
+    ],
+    "related": [
+      "entropy",
+      "bands",
+      "population"
+    ]
+  },
+  {
+    "id": "bands",
+    "category": 4,
+    "titles": [
+      "作品入度与出度分布",
+      "Work degree distribution",
+      "成果の入次数と出次数の分布"
+    ],
+    "keys": [
+      "in",
+      "out"
+    ],
+    "units": [
+      "w"
+    ],
+    "aliases": "度频 分箱 bins degree 分布",
+    "notes": [
+      "度 d 落入所选区间的作品数，含零度。",
+      "Works with degree d in the chosen interval, including zero.",
+      "指定範囲に次数 d が入る成果数。次数ゼロも含む。"
+    ],
+    "related": [
+      "power",
+      "entropy",
+      "degree"
+    ]
+  },
+  {
+    "id": "power",
+    "category": 4,
+    "titles": [
+      "入度与出度幂律",
+      "Degree power law",
+      "次数のべき乗則"
+    ],
+    "keys": [
+      "in",
+      "out"
+    ],
+    "units": [
+      "a"
+    ],
+    "aliases": "幂律 power law alpha べき分布",
+    "notes": [
+      "仅拟合正度尾部。至少 1,000 个观测且有 5 种度值。",
+      "Fit positive tails only. At least 1,000 observations and five distinct degrees.",
+      "正の次数の裾のみ。標本1,000件以上かつ異なる次数が5種類以上。"
+    ],
+    "related": [
+      "bands",
+      "degree",
+      "entropy"
+    ]
+  },
+  {
+    "id": "reach",
+    "category": 3,
+    "titles": [
+      "作品可达率",
+      "Reachability",
+      "到達率"
+    ],
+    "keys": [
+      "reach"
+    ],
+    "units": [
+      "p"
+    ],
+    "aliases": "BFS 最短路 paths 可达性 到達可能性",
+    "notes": [
+      "按出度分层抽样，估计不同作品有序对的可达百分比。",
+      "Estimate the share of reachable ordered work pairs by out-degree strata.",
+      "出次数別に抽出し、異なる成果の順序対の到達割合を推定。"
+    ],
+    "related": [
+      "hops",
+      "gd",
+      "links"
+    ]
+  },
+  {
+    "id": "hops",
+    "category": 3,
+    "titles": [
+      "作品可达平均距离",
+      "Mean reachable distance",
+      "到達可能な平均距離"
+    ],
+    "keys": [
+      "mean"
+    ],
+    "units": [
+      "h"
+    ],
+    "aliases": "BFS 最短路 跳数 paths shortest path 最短経路",
+    "notes": [
+      "按层加权的距离总和除以可达对数，不可达对不计。",
+      "Weighted total distance divided by reachable pair count. Exclude unreachable pairs.",
+      "層別加重した距離総和を到達可能な対の数で割る。"
+    ],
+    "related": [
+      "reach",
+      "gd",
+      "links"
+    ]
+  },
+  {
+    "id": "cd",
+    "category": 5,
+    "titles": [
+      "作品 CD5 与逐科均值",
+      "CD5 by publication cohort",
+      "出版年別の CD5"
+    ],
+    "keys": [
+      "mean"
+    ],
+    "units": [
+      "i"
+    ],
+    "aliases": "CD5 CD-5 颠覆性 disruption disruptiveness 破壊性 分野間比較",
+    "notes": [
+      "只计发表后五个完整自然年内的后续引用，先算单篇再取有效均值。",
+      "Use five full calendar years after publication. Average valid work scores.",
+      "公表翌年から5暦年を観測し、有効な成果別スコアの平均を取る。"
+    ],
+    "related": [
+      "flows",
+      "population",
+      "internal"
+    ]
+  }
+]
