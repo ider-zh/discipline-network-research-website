@@ -101,7 +101,7 @@ watch(
     </header>
     <Landing v-if="!page" :lang="lang" />
     <Archive v-else-if="legacy" :slug="legacy.id" :lang="lang" />
-    <Reader v-else-if="metric" :key="metric.id" :metric="metric" :lang="lang" />
+    <Reader v-else-if="metric" :metric="metric" :lang="lang" />
     <main v-else class="directory">
       <div class="folio">DISCIPLINE ATLAS / {{ t("指标目录|Indicator index|指標一覧") }}</div>
       <h1>{{ page === "charts" ? t("指标未找到|Unknown indicator|指標がありません") : title }}</h1>

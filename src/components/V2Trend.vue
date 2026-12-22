@@ -445,7 +445,7 @@ header {
 }
 header span,
 .axis {
-  font-size: 13px;
+  font-size: 14px;
   color: #536461;
 }
 h2 {
@@ -466,7 +466,7 @@ aside {
   gap: 6px;
 }
 button {
-  font-size: 13px;
+  font-size: 14px;
   border: 1px solid #d9dfdd;
   color: #1e4b44;
   padding: 9px 10px;
@@ -498,7 +498,7 @@ button[aria-expanded="true"] {
   padding: 10px;
   margin-top: 10px;
   background: #f2f7f6;
-  font-size: 13px;
+  font-size: 14px;
 }
 .chooser p {
   margin: 3px 0 9px;
@@ -554,7 +554,7 @@ summary {
 }
 .scope {
   color: #405b55;
-  font-size: 13px;
+  font-size: 14px;
 }
 .example {
   padding: 10px 12px;
@@ -579,12 +579,12 @@ summary {
 }
 .gap {
   color: #88500d;
-  font-size: 13px;
+  font-size: 14px;
 }
 table {
   table-layout: fixed;
   width: 100%;
-  font-size: 13px;
+  font-size: 14px;
   border-collapse: collapse;
 }
 th,

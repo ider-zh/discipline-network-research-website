@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from "vue";
-import { pretty, type Series } from "./series";
+import { shapes, pretty, type Series } from "./series";
 const props = defineProps<{
   series: Series[];
   year: number;
@@ -14,6 +14,7 @@ const host = ref<HTMLElement>(),
   width = ref(680);
 let ro: ResizeObserver;
 onMounted(() => {
+  width.value = host.value!.clientWidth;
   ro = new ResizeObserver(([entry]) => {
     width.value = entry.contentRect.width;
   });
@@ -47,14 +48,16 @@ const axis = computed(() => {
   const labels = ticks.map((v) =>
     pretty(v, Math.max(4, Math.ceil(Math.log10(Math.abs(v / step) || 1)) + 2)),
   );
-  const left = Math.max(...labels.map((x) => x.length)) * 7.4 + 11,
-    right = width.value - 20;
+  const left = Math.max(...labels.map((x) => x.length)) * 9 + 12,
+    right = width.value - 26;
   const years =
-    width.value < 330
-      ? [1900, 1960, props.end]
-      : width.value < 530
-        ? [1900, 1940, 1980, props.end]
-        : [1900, 1920, 1940, 1960, 1980, 2000, props.end];
+    right - left < 160
+      ? [1900, props.end]
+      : right - left < 230
+        ? [1900, 1960, props.end]
+        : right - left < 390
+          ? [1900, 1940, 1980, props.end]
+          : [1900, 1920, 1940, 1960, 1980, 2000, props.end];
   return { ticks, labels, left, right, low, high, years };
 });
 const x = (t: number) =>
@@ -76,12 +79,6 @@ const lines = computed(() =>
     return { s, path };
   }),
 );
-const shapes = [
-  "M-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0",
-  "M-4 -4h8v8h-8Z",
-  "M0 -5L5 4H-5Z",
-  "M0 -6L5 0L0 6L-5 0Z",
-];
 let start: number | null = null;
 function point(e: PointerEvent) {
   const r = host.value!.getBoundingClientRect(),
@@ -170,13 +167,8 @@ function up(e: PointerEvent) {
 }
 text {
   font:
-    12px "Segoe UI",
+    14px "Segoe UI",
     sans-serif;
   fill: #435862;
-}
-@media (max-width: 600px) {
-  text {
-    font-size: 11px;
-  }
 }
 </style>

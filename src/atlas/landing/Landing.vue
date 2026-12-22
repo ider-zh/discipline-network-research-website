@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { RouterLink } from "vue-router";
 import seriesJson from "./data/landing-series.json";
 import { copyFor, type Lang } from "./copy/landingCopy";
@@ -170,14 +170,25 @@ function absoluteUrl(path: string): string {
 }
 
 // ---------- chart geometry ----------
-const width = 780;
+// Keep one chart unit per CSS pixel, including in narrow split layouts.
+const chartHost = ref<HTMLElement>();
+const width = ref(600);
+let observer: ResizeObserver;
+onMounted(() => {
+  observer = new ResizeObserver(([entry]) => {
+    width.value = Math.floor(entry.contentRect.width);
+  });
+  width.value = chartHost.value!.clientWidth;
+  observer.observe(chartHost.value!);
+});
+onBeforeUnmount(() => observer.disconnect());
 const height = 372;
-const pad = { left: 88, right: 18, top: 30, bottom: 46 };
-const plotWidth = width - pad.left - pad.right;
+const pad = { left: 108, right: 12, top: 44, bottom: 56 };
+const plotWidth = computed(() => Math.max(1, width.value - pad.left - pad.right));
 const plotHeight = height - pad.top - pad.bottom;
 
 function xAt(index: number): number {
-  return pad.left + (index / lastIndex) * plotWidth;
+  return pad.left + (index / lastIndex) * plotWidth.value;
 }
 
 function niceStep(value: number): number {
@@ -228,7 +239,7 @@ function pathFor(
 }
 
 const xTickIndexes = computed(() => {
-  const wanted = [0, 25, 50, 75, 100, lastIndex];
+  const wanted = plotWidth.value < 155 ? [0, lastIndex] : plotWidth.value < 325 ? [0, 63, lastIndex] : [0, 25, 50, 75, 100, lastIndex];
   return [...new Set(wanted)].filter((index) => index >= 0 && index <= lastIndex);
 });
 
@@ -243,8 +254,8 @@ function valueAt(values: (number | null)[], index: number): number | null {
 function indexFromEvent(event: PointerEvent): number {
   const target = event.currentTarget as SVGElement;
   const rect = target.getBoundingClientRect();
-  const relative = ((event.clientX - rect.left) / rect.width) * width;
-  const ratio = (relative - pad.left) / plotWidth;
+  const relative = ((event.clientX - rect.left) / rect.width) * width.value;
+  const ratio = (relative - pad.left) / plotWidth.value;
   return clampIndex(Math.round(ratio * lastIndex));
 }
 
@@ -447,7 +458,7 @@ onBeforeUnmount(() => {
           </button>
         </div>
 
-        <div class="atlas-chart-wrap">
+        <div ref="chartHost" class="atlas-chart-wrap">
           <svg
             class="atlas-chart"
             :viewBox="`0 0 ${width} ${height}`"
@@ -504,15 +515,15 @@ onBeforeUnmount(() => {
                 v-for="index in xTickIndexes"
                 :key="`tx-${index}`"
                 :x="xAt(index)"
-                :y="height - 20"
+                :y="height - 29"
                 :text-anchor="index === 0 ? 'start' : index === lastIndex ? 'end' : 'middle'"
               >
                 {{ yearLabel(index) }}
               </text>
-              <text :x="pad.left - 12" :y="pad.top - 7" text-anchor="end" class="atlas-axis-unit">
+              <text :x="pad.left - 12" :y="pad.top - 24" text-anchor="end" class="atlas-axis-unit">
                 {{ t.chart.axisUnit }}
               </text>
-              <text :x="width - pad.right" :y="height - 2" text-anchor="end" class="atlas-axis-unit">
+              <text :x="width - pad.right" :y="height - 6" text-anchor="end" class="atlas-axis-unit">
                 {{ t.chart.axisYear }}
               </text>
             </g>

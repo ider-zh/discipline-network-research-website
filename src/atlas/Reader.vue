@@ -17,6 +17,7 @@ import {
 } from "./catalog";
 import {
   version,
+  shapes,
   collect,
   label,
   pretty,
@@ -31,16 +32,16 @@ import {
 import Trend from "./Trend.vue";
 
 const props = defineProps<{ metric: Metric; lang: Language }>();
-const m = props.metric,
-  scope = m.spec.source,
-  pair = scope === "pair",
-  multi = !isGlobal(m.spec) && scope !== "coverage",
-  globalOK = allowsNetwork(m.spec);
+const m = computed(() => props.metric),
+  scope = computed(() => m.value.spec.source),
+  pair = computed(() => scope.value === "pair"),
+  multi = computed(() => !isGlobal(m.value.spec) && scope.value !== "coverage"),
+  globalOK = computed(() => allowsNetwork(m.value.spec));
 const route = useRoute(),
   router = useRouter();
 const t = (s: string) => translator(props.lang)(s);
 const i = computed(() => languages.indexOf(props.lang));
-const end = m.id === "cd" ? 2020 : 2026;
+const end = computed(() => m.value.id === "cd" ? 2020 : 2026);
 const words: Record<string, string> = {
   inDegree: "入度|In-degree|入次数",
   outDegree: "出度|Out-degree|出次数",
@@ -107,7 +108,7 @@ const names = computed(
 );
 const name = (n: number) => (n === -1 ? t("全网|All works|全体") : names.value.get(n));
 const choices = computed(
-  () => index.value?.layers[l.value].filter((r) => !pair || r.label !== reference.value) || [],
+  () => index.value?.layers[l.value].filter((r) => !pair.value || r.label !== reference.value) || [],
 );
 const matches = computed(() =>
   choices.value.filter((r) =>
@@ -116,13 +117,13 @@ const matches = computed(() =>
     ),
   ),
 );
-const fields = computed(() => (scope === "types" ? index.value?.types || m.keys : m.keys));
+const fields = computed(() => (scope.value === "types" ? index.value?.types || m.value.keys : m.value.keys));
 const key = computed(() => fields.value[mode.value] || fields.value[0]);
-const unitCode = computed(() => m.units[mode.value] || m.units[0]);
+const unitCode = computed(() => m.value.units[mode.value] || m.value.units[0]);
 const unit = computed(() => t(units[unitCode.value]));
 const selected = computed(() =>
-  multi
-    ? [...(all.value && globalOK ? [-1] : []), ...ids.value.filter((n) => !pair || n !== reference.value)]
+  multi.value
+    ? [...(all.value && globalOK.value ? [-1] : []), ...ids.value.filter((n) => !pair.value || n !== reference.value)]
     : [-1],
 );
 const active = computed(() => lock.value ?? hover.value);
@@ -147,10 +148,10 @@ const byId = computed(() => new Map(series.value.map((s) => [s.n, s])));
 const selectedRow = computed(() => byId.value.get(active.value ?? ranks.value[0]?.n));
 const tableRows = computed(() =>
   table.value
-    ? Array.from({ length: end - 1899 }, (_, j) => ({
-        year: end - j,
+    ? Array.from({ length: end.value - 1899 }, (_, j) => ({
+        year: end.value - j,
         values: formatted(
-          visible.value.map((s) => s.values[end - j - 1900]),
+          visible.value.map((s) => s.values[end.value - j - 1900]),
           raw.value,
         ),
       }))
@@ -172,7 +173,7 @@ const clean = (s: unknown) => [
   ),
 ];
 function restore() {
-  if (!index.value || route.params.metric !== m.id) return;
+  if (!index.value || route.params.metric !== m.value.id) return;
   const p = route.query;
   l.value = Object.hasOwn(layers, String(p.layer)) ? (p.layer as Layer) : "c0";
   g.value = [1, 2, 3].includes(Number(p.g)) ? Number(p.g) : 0;
@@ -181,20 +182,20 @@ function restore() {
   ids.value =
     selection == null
       ? preset()
-      : clean(selection).filter((n) => names.value.has(n) && (!pair || n !== reference.value));
+      : clean(selection).filter((n) => names.value.has(n) && (!pair.value || n !== reference.value));
   all.value = (p.global ?? p.all) === "1";
   hidden.value = clean(p.hide).filter((n) => selected.value.includes(n));
   lock.value =
     p.pin != null && selected.value.includes(Number(p.pin)) && !hidden.value.includes(Number(p.pin))
       ? Number(p.pin)
       : null;
-  year.value = Math.max(1900, Math.min(end, Math.round(Number(p.at) || 2025)));
+  year.value = Math.max(1900, Math.min(end.value, Math.round(Number(p.at) || 2025)));
   table.value = p.view === "table";
   raw.value = p.raw === "1";
   focus.value = p.focus === "1";
   expanded.value = p.nav !== "0";
   mode.value = fields.value.indexOf(String(p.field));
-  if (mode.value < 0) mode.value = p.dir === "in" && m.id === "flows" ? 1 : 0;
+  if (mode.value < 0) mode.value = p.dir === "in" && m.value.id === "flows" ? 1 : 0;
   bin.value = lower[Number(p.bin)] !== undefined ? Number(p.bin) : 0;
 }
 function state(same = true) {
@@ -203,17 +204,17 @@ function state(same = true) {
     g: g.value,
     layer: l.value,
     ref: reference.value,
-    [pair ? "targets" : "subjects"]: ids.value.join(","),
+    [pair.value ? "targets" : "subjects"]: ids.value.join(","),
     global: +all.value,
     at: year.value,
     nav: +expanded.value,
     focus: +focus.value,
+    pin: lock.value ?? undefined,
+    hide: hidden.value.join(","),
     ...(same
       ? {
           field: key.value,
           bin: bin.value,
-          hide: hidden.value.join(","),
-          pin: lock.value ?? undefined,
           view: table.value ? "table" : "line",
           raw: +raw.value,
         }
@@ -222,15 +223,15 @@ function state(same = true) {
 }
 const to = (id: string) => ({
   path: "/" + props.lang + "/charts/openalex/" + id,
-  query: state(id === m.id),
+  query: state(id === m.value.id),
 });
 let timer: ReturnType<typeof setTimeout>;
 function sync() {
   clearTimeout(timer);
-  if (route.params.metric === m.id && !incompatible.value) router.replace({ query: state() });
+  if (route.params.metric === m.value.id && !incompatible.value) router.replace({ query: state() });
 }
 function setYear(y: number) {
-  year.value = Math.min(end, Math.max(1900, y));
+  year.value = Math.min(end.value, Math.max(1900, y));
   clearTimeout(timer);
   timer = setTimeout(sync, 120);
 }
@@ -248,8 +249,9 @@ function hide(n: number) {
 function choose(list: number[], network = false) {
   ids.value = list;
   all.value = network;
-  hidden.value = [];
-  lock.value = hover.value = null;
+  hidden.value = hidden.value.filter((n) => selected.value.includes(n));
+  if (lock.value != null && !selected.value.includes(lock.value)) lock.value = null;
+  hover.value = null;
   picker.value?.close();
   sync();
 }
@@ -264,12 +266,14 @@ function selectRef(e: Event) {
   reference.value = Number((e.target as HTMLSelectElement).value);
   choose(ids.value.map((n) => (n === reference.value ? old : n)));
 }
-const remembered = new Map<Layer, { ids: number[]; ref: number }>();
+const remembered = new Map<Layer, { ids: number[]; ref: number; pin: number | null; hide: number[] }>();
 function layer(e: Event) {
-  remembered.set(l.value, { ids: ids.value, ref: reference.value });
+  remembered.set(l.value, { ids: ids.value, ref: reference.value, pin: lock.value, hide: hidden.value });
   l.value = (e.target as HTMLSelectElement).value as Layer;
   const last = remembered.get(l.value);
   reference.value = last?.ref ?? index.value!.layers[l.value][0].label;
+  lock.value = last?.pin ?? null;
+  hidden.value = last?.hide ?? [];
   choose(last?.ids ?? preset(), all.value);
 }
 function keydown(e: KeyboardEvent) {
@@ -284,11 +288,26 @@ function keydown(e: KeyboardEvent) {
   )
     return;
   e.preventDefault();
-  setYear(e.key === "Home" ? 1900 : e.key === "End" ? end : year.value + (e.key === "ArrowRight" ? 1 : -1));
+  setYear(e.key === "Home" ? 1900 : e.key === "End" ? end.value : year.value + (e.key === "ArrowRight" ? 1 : -1));
   sync();
 }
-watch(() => route.fullPath, restore);
-onMounted(async () => {
+watch([() => route.fullPath, m], restore);
+watch(m, () => {
+  clearTimeout(timer);
+  drawer.value = false;
+  remembered.clear();
+  hover.value = null;
+  picker.value?.close();
+  share.value?.close();
+});
+const retryCount = ref(0);
+async function retry() {
+  failed.value = false;
+  busy.value = true;
+  if (index.value) {
+    retryCount.value++;
+    return;
+  }
   try {
     index.value = await getIndex();
     restore();
@@ -296,24 +315,58 @@ onMounted(async () => {
     failed.value = true;
     busy.value = false;
   }
-});
+}
+onMounted(retry);
 onUnmounted(() => clearTimeout(timer));
+
+// Reserve rows for a shared selection before its shards have arrived.
+const placeholderRows = computed(() => {
+  if (!multi.value) return 1;
+  if (index.value) return Math.min(20, selected.value.length);
+  const p = route.query;
+  const fromLink = p.targets ?? p.subjects ?? p.ids;
+  const n = fromLink == null ? 10 : clean(fromLink).length;
+  return Math.min(20, n + Number(globalOK.value && (p.global ?? p.all) === "1"));
+});
+const requestKey = computed(() => {
+  if (!index.value || incompatible.value) return "";
+  return [
+    retryCount.value, m.value.id, g.value, key.value, bin.value,
+    multi.value || scope.value === "coverage" ? l.value : "",
+    pair.value ? reference.value : "",
+    selected.value.join(","),
+  ].join(":");
+});
+const loadedKey = ref("");
+const settled = computed(() => !!loadedKey.value && loadedKey.value === requestKey.value);
+const fade = ref(false);
 watch(
-  () =>
-    index.value && !incompatible.value
-      ? [l.value, g.value, reference.value, selected.value.join(","), key.value, bin.value].join(":")
-      : "",
+  requestKey,
   async (token, old, cleanup) => {
     if (!token) return;
-    const controller = new AbortController();
-    cleanup(() => controller.abort());
     failed.value = false;
+    fade.value = false;
+    hover.value = null;
+    if (settled.value) {
+      busy.value = false;
+      return;
+    }
     busy.value = true;
-    series.value = [];
+    const controller = new AbortController();
+    // Shared reads may finish out of order. Never publish a superseded batch.
+    const current = () => !controller.signal.aborted && requestKey.value === token;
+    let slow = false;
+    const delay = setTimeout(() => {
+      slow = true;
+    }, 90);
+    cleanup(() => {
+      clearTimeout(delay);
+      controller.abort();
+    });
     try {
       const result = await collect(
         index.value!,
-        m,
+        m.value,
         g.value,
         l.value,
         selected.value,
@@ -322,17 +375,23 @@ watch(
         bin.value,
         controller.signal,
       );
-      if (!controller.signal.aborted) series.value = result;
+      if (current()) {
+        series.value = result;
+        loadedKey.value = token;
+        fade.value = slow;
+      }
     } catch {
-      if (!controller.signal.aborted) failed.value = true;
+      if (current()) failed.value = true;
     } finally {
-      if (!controller.signal.aborted) busy.value = false;
+      clearTimeout(delay);
+      if (current()) busy.value = false;
+      controller.abort();
     }
   },
 );
 function citation() {
   sync();
-  link.value = new URL(router.resolve(to(m.id)).href, location.origin).href;
+  link.value = new URL(router.resolve(to(m.value.id)).href, location.origin).href;
   copyOK.value = false;
   share.value?.showModal();
 }
@@ -371,24 +430,24 @@ function csv() {
         version,
         String(g.value),
         l.value,
-        m.id,
+        m.value.id,
         s.key,
-        scope === "bands" ? binTitle(bin.value) : "",
+        scope.value === "bands" ? binTitle(bin.value) : "",
         String(j + 1900),
         String(j === 126),
-        pair ? String(reference.value) : "",
+        pair.value ? String(reference.value) : "",
         String(s.n),
         name(s.n)!,
         String(v ?? ""),
-        m.id === "reach" ? "ratio" : unit.value,
-        String(scope === "bfs" ? (s.context[m.id === "reach" ? "reachSE" : "meanSE"][j] ?? "") : ""),
+        m.value.id === "reach" ? "ratio" : unit.value,
+        String(scope.value === "bfs" ? (s.context[m.value.id === "reach" ? "reachSE" : "meanSE"][j] ?? "") : ""),
         String(s.status[j] ?? (v == null ? "missing" : "ok")),
         String(hidden.value.includes(s.n)),
       ]),
     );
   const text = rows.map((r) => r.map((v) => '"' + v.replaceAll('"', '""') + '"').join(",")).join("\r\n");
   const a = document.createElement("a");
-  a.download = "OpenAlex-" + m.id + "-" + g.value + "-" + l.value + ".csv";
+  a.download = "OpenAlex-" + m.value.id + "-" + g.value + "-" + l.value + ".csv";
   a.href = URL.createObjectURL(new Blob(["\uFEFF" + text], { type: "text/csv;charset=utf-8" }));
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -399,17 +458,17 @@ const detail = computed(() => {
   const r = s.context,
     j = year.value - 1900;
   let note = "";
-  if (scope === "bfs")
+  if (scope.value === "bfs")
     note =
       "n " +
       exact(r.sources[j]) +
       " · " +
       t("标准误|SE|標準誤差") +
       " " +
-      pretty(m.id === "reach" ? percent(r.reachSE[j]) : r.meanSE[j]) +
+      pretty(m.value.id === "reach" ? percent(r.reachSE[j]) : r.meanSE[j]) +
       " " +
-      (m.id === "reach" ? t("个百分点|pp|ポイント") : unit.value);
-  else if (m.id === "gd")
+      (m.value.id === "reach" ? t("个百分点|pp|ポイント") : unit.value);
+  else if (m.value.id === "gd")
     note =
       "a " +
       exact(r.a[j]) +
@@ -425,8 +484,8 @@ const detail = computed(() => {
           Number(s.status[j])
         ] || "",
       );
-  else if (scope === "entropy") note = "n₊ " + exact(r.nPositive[j]) + " · Σd " + exact(r.volume[j]);
-  else if (scope === "fit")
+  else if (scope.value === "entropy") note = "n₊ " + exact(r.nPositive[j]) + " · Σd " + exact(r.volume[j]);
+  else if (scope.value === "fit")
     note =
       "m " +
       exact(r.xmin[j]) +
@@ -438,19 +497,19 @@ const detail = computed(() => {
       pretty(r.p[j]) +
       " · LLR " +
       pretty(r.llr[j]);
-  else if (scope === "cd5") note = t("有效作品|Valid works|有効成果") + " " + exact(r.valid[j]);
+  else if (scope.value === "cd5") note = t("有效作品|Valid works|有効成果") + " " + exact(r.valid[j]);
   else if (j === 0 && s.key.startsWith("added"))
     note = "1899 · " + exact((r as unknown as Record<string, number>)["pre1900" + s.key.slice(5)]);
   return note ? name(s.n) + " · " + note : "";
 });
 const formula = computed(() => {
-  const original = m.spec.formula;
+  const original = m.value.spec.formula;
   if (key.value === "inDegree" || key.value === "inWeight")
     return original.replace("^+", "^-").replace("w_{AB}", "w_{BA}");
-  if (m.id === "flows" && key.value === "reverse")
+  if (m.value.id === "flows" && key.value === "reverse")
     return String.raw`w_{BA}=\sum_{i\to j}[B\in L_i][A\in L_j]`;
-  if (m.id === "population" && mode.value) return String.raw`\Delta N_{A,t}=N_{A,t}-N_{A,t-1}`;
-  if (m.id === "internal" && mode.value) return String.raw`\Delta w_{AA,t}=w_{AA,t}-w_{AA,t-1}`;
+  if (m.value.id === "population" && mode.value) return String.raw`\Delta N_{A,t}=N_{A,t}-N_{A,t-1}`;
+  if (m.value.id === "internal" && mode.value) return String.raw`\Delta w_{AA,t}=w_{AA,t}-w_{AA,t-1}`;
   return original;
 });
 const method = computed(() =>
@@ -492,12 +551,39 @@ const method = computed(() =>
         normalized:
           "|H is entropy in bits. Divide by log₂ of the number of works with positive degree. Values close to one indicate more uniform degree shares.|H はビット単位のエントロピー。正の次数を持つ成果数の底2の対数で割る。1に近いほど分布が均等。",
       } as Record<string, string>
-    )[m.id] ||
-      (scope === "bfs"
+    )[m.value.id] ||
+      (scope.value === "bfs"
         ? "|Nₕ is stratum size. r̄ₕ and t̄ₕ average reachable counts and distance sums over sources. Out-degree groups are 0, 1–9, 10–49, ≥50. Missing SE is not zero.|Nₕ は層の母数、r̄ₕ は到達数の平均、t̄ₕ は距離合計の平均。出次数0、1–9、10–49、50以上で層化。標準誤差の欠測はゼロと異なる。"
         : "|Annual graph of selected works. Count each label once per work. Do not add overlapping disciplines. Missing values are omitted.|対象成果の年次グラフ。各成果の同じラベルは1回だけ集計。重複分野は合算不可。欠測値は空白。"),
   ),
 );
+
+// Keep the *entire* last successful sheet together, including names, year,
+// scale and explanatory values. A pending selection belongs to the controls only.
+function snapshot() {
+  const titles = names.value;
+  const globalName = name(-1);
+  const qualifiers = [
+    m.value.titles[i.value],
+    "ABCD"[g.value] + " / " + l.value,
+    pair.value ? name(reference.value) : "",
+    fields.value.length > 1 ? t(words[key.value] || key.value) : "",
+    scope.value === "bands" ? binTitle(bin.value) : "",
+    unit.value,
+  ];
+  return {
+    title: m.value.titles[i.value], id: m.value.id, end: end.value,
+    unit: unit.value, unitCode: unitCode.value, year: year.value,
+    active: active.value, lock: lock.value, hidden: hidden.value,
+    visible: visible.value, ranks: ranks.value, byId: byId.value,
+    raw: raw.value, table: table.value, tableRows: tableRows.value,
+    detail: detail.value, count: series.value.length,
+    group: "ABCD"[g.value], description: qualifiers.filter(Boolean).join(" · "),
+    name: (n: number) => n === -1 ? globalName : titles.get(n),
+  };
+}
+type Frame = ReturnType<typeof snapshot>;
+const frame = computed<Frame | undefined>((previous) => settled.value ? snapshot() : previous);
 </script>
 <template>
   <main class="reader" :class="{ collapsed: !expanded || focus, focus }">
@@ -557,7 +643,7 @@ const method = computed(() =>
         <RouterLink :to="{ path: route.path }">{{ version }}</RouterLink>
       </div>
       <template v-else>
-        <div class="controls">
+        <div class="controls" :inert="!index || undefined">
           <label><input
             type="checkbox"
             :checked="g < 2"
@@ -586,7 +672,7 @@ const method = computed(() =>
             )
           }}
         </div>
-        <div class="bar actions">
+        <div class="bar actions" :inert="!index || undefined">
           <button
             :class="{ primary: !table }"
             @click="
@@ -609,10 +695,10 @@ const method = computed(() =>
           <select v-if="scope === 'bands'" v-model="bin" aria-label="Degree" @change="sync">
             <option v-for="(_, j) in lower" :key="j" :value="j">{{ binTitle(j) }}</option>
           </select>
-          <button @click="citation">↗ {{ t("分享|Share|共有") }}</button><button :disabled="!series.length" @click="csv">↓ CSV</button>
-          <div v-if="multi && index" class="bar quick">
+          <button @click="citation">↗ {{ t("分享|Share|共有") }}</button><button :disabled="!settled || !series.length" @click="csv">↓ CSV</button>
+          <div v-if="multi" class="bar quick">
             <button class="accent" @click="compare">
-              ＋ {{ t("选择学科|Disciplines|分野を選択") }} · {{ selected.length }}
+              ＋ {{ t("选择学科|Disciplines|分野を選択") }} · {{ index ? selected.length : "…" }}
             </button>
             <button @click="choose(preset())">{{ t("恢复 10 科|Reset 10|10分野に戻す") }}</button>
             <button @click="choose(choices.map((x) => x.label))">{{ t("全选|All|全選択") }}</button>
@@ -620,152 +706,158 @@ const method = computed(() =>
           </div>
         </div>
         <label v-if="pair">{{ t("固定参照|Reference|基準分野") }}
-          <select :value="reference" @change="selectRef">
+          <select :value="reference" :disabled="!index" @change="selectRef">
             <option v-for="[n, title] of names" :key="n" :value="n">{{ title }}</option>
           </select></label>
-        <div v-if="failed" role="alert">
-          {{
-            t(
-              "分片不可用，请刷新重试|Could not load data. Reload to retry.|データを取得できません。再読み込みしてください。",
-            )
-          }}
-        </div>
-        <p v-else-if="busy" role="status">
-          {{ t("读取年度序列…|Loading annual series…|年次データを読込中…") }}
-        </p>
-        <div v-else class="sheet" @keydown="keydown">
-          <div class="canvas">
-            <div class="bar guide">
-              <b>{{ unit }} · {{ t(m.id === "cd" ? "发表年|Publication year|出版年" : "年份|Year|年") }}</b><span class="right">{{
-                t(
-                  m.id === "cd"
-                    ? "五年完整窗口|Five full years|5暦年"
-                    : "* 2026 未完整|* 2026 partial|* 2026年は途中",
-                )
-              }}</span>
-            </div>
-            <p v-if="!visible.length" class="empty">
-              {{ t("暂无可见系列|No visible series|表示中の系列なし") }}
-              <button @click="series.length ? hide(hidden[0]) : compare()">
-                {{ t("显示系列|Show series|表示") }}
-              </button>
-            </p>
-            <div v-else-if="table" class="table">
-              <table>
-                <thead>
-                  <tr>
-                    <th>{{ t("年份|Year|年") }}</th>
-                    <th v-for="s in visible" :key="s.n">{{ name(s.n) }}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr v-for="r in tableRows" :key="r.year" :class="{ hot: r.year === year }">
-                    <td>
-                      <button @click="setYear(r.year)">{{ r.year }}{{ r.year === 2026 ? "*" : "" }}</button>
-                    </td>
-                    <td v-for="(v, j) in r.values" :key="j">{{ v }}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <Trend
-              v-else
-              :series="visible"
-              :year="year"
-              :end="end"
-              :label="m.titles[i]"
-              :integral="['w', 'd', 'e'].includes(unitCode)"
-              :active="active"
-              @year="setYear"
-              @pin="change"
-              @hover="hover = $event"
-            />
-            <div class="read">
-              <strong>{{ year }}{{ year === 2026 ? "*" : "" }}</strong>
-              <button v-if="lock != null" @click="change(null)">
-                ◆ {{ name(lock) }} · {{ t("取消锁定|Unpin|固定を解除") }}</button><span v-else>{{
-                t(
-                  "移动读数 · 点击图例锁定 · 缺测断线|Move to read · Pin in legend · Gaps for missing values|移動で年を確認 · 凡例で固定 · 欠測は空白",
-                )
-              }}</span>
-            </div>
-            <input
-              type="range"
-              :aria-label="t('读数年份|Year|年')"
-              min="1900"
-              :max="end"
-              :value="year"
-              @input="setYear(Number(($event.target as HTMLInputElement).value))"
-            />
-            <div v-if="detail" class="detail">{{ detail }}</div>
+        <div class="sheet-wrap" :aria-busy="busy">
+          <div v-if="failed" class="update error"><span role="alert">
+            {{ t(frame ? "更新失败，仍显示上次结果|Update failed · previous results|更新失敗・前回の結果" : "数据加载失败|Load failed|読み込み失敗") }}
+            <button @click="retry">{{ t("重试|Retry|再試行") }}</button></span>
           </div>
-          <section class="legend" :aria-label="t('排序图例|Ranked legend|順位付き凡例')">
-            <div class="bar">
-              <button aria-label="−1" @click="setYear(year - 1)">‹</button><strong aria-live="polite">{{ year }}{{ year === 2026 ? "*" : "" }}</strong><button aria-label="+1" @click="setYear(year + 1)">›</button><button
-                class="right"
-                @click="
-                  raw = !raw;
-                  sync();
-                "
-              >
-                {{ t(raw ? "精简值|Compact|簡略値" : "查看原值|Full values|元の値") }}
-              </button>
+          <div v-else-if="busy" class="update"><span role="status">
+            {{ t(frame ? "更新中 · 上次结果|Updating · previous results|更新中・前回の結果" : "读取年度序列…|Loading annual series…|年次データを読込中…") }}</span>
+          </div>
+          <div v-if="!frame" class="sheet skeleton" aria-hidden="true">
+            <div class="canvas"><div class="grid-placeholder"></div></div>
+            <div class="legend"><div v-for="j in placeholderRows" :key="j"></div></div>
+          </div>
+          <div v-else class="sheet" :class="{ stale: !settled, refreshed: fade }" :inert="!settled || undefined" :data-metric="frame.id" :data-group="frame.group" @keydown="keydown">
+            <div class="canvas">
+              <div v-if="!settled" class="bar guide prior">{{ frame.description }}</div>
+              <div v-else class="bar guide">
+                <b>{{ frame.unit }} · {{ t(frame.id === "cd" ? "发表年|Publication year|出版年" : "年份|Year|年") }}</b><span class="right">{{
+                  t(
+                    frame.id === "cd"
+                      ? "五年完整窗口|Five full years|5暦年"
+                      : "* 2026 未完整|* 2026 partial|* 2026年は途中",
+                  )
+                }}</span>
+              </div>
+              <p v-if="!frame.visible.length" class="empty">
+                {{ t("暂无可见系列|No visible series|表示中の系列なし") }}
+                <button @click="frame.count ? hide(hidden[0]) : compare()">
+                  {{ t("显示系列|Show series|表示") }}
+                </button>
+              </p>
+              <div v-else-if="frame.table" class="table">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>{{ t("年份|Year|年") }}</th>
+                      <th v-for="s in frame.visible" :key="s.n">{{ frame.name(s.n) }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="r in frame.tableRows" :key="r.year" :class="{ hot: r.year === frame.year }">
+                      <td>
+                        <button @click="setYear(r.year)">{{ r.year }}{{ r.year === 2026 ? "*" : "" }}</button>
+                      </td>
+                      <td v-for="(v, j) in r.values" :key="j">{{ v }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <Trend
+                v-else
+                :series="frame.visible"
+                :year="frame.year"
+                :end="frame.end"
+                :label="frame.title"
+                :integral="['w', 'd', 'e'].includes(frame.unitCode)"
+                :active="frame.active"
+                @year="setYear"
+                @pin="change"
+                @hover="hover = $event"
+              />
+              <div class="read">
+                <strong>{{ frame.year }}{{ frame.year === 2026 ? "*" : "" }}</strong>
+                <button v-if="frame.lock != null" @click="change(null)">
+                  ◆ {{ frame.name(frame.lock) }} · {{ t("取消锁定|Unpin|固定を解除") }}</button><span v-else>{{
+                  t(
+                    "移动读数 · 点击图例锁定 · 缺测断线|Move to read · Pin in legend · Gaps for missing values|移動で年を確認 · 凡例で固定 · 欠測は空白",
+                  )
+                }}</span>
+              </div>
+              <input
+                type="range"
+                :aria-label="t('读数年份|Year|年')"
+                min="1900"
+                :max="frame.end"
+                :value="frame.year"
+                @input="setYear(Number(($event.target as HTMLInputElement).value))"
+              />
+              <div class="detail">{{ frame.detail }}</div>
             </div>
-            <div class="bar caption">
-              {{ t("排名 系列|Rank Series|順位 系列")
-              }}<span class="right">{{ t("当年值 ↓|Value ↓|値 ↓") }}</span>
-            </div>
-            <div
-              v-for="r in ranks"
-              :key="r.n"
-              class="rank"
-              :class="{ hot: active === r.n, off: hidden.includes(r.n) }"
-              :data-n="r.n"
-              @mouseenter="hover = hidden.includes(r.n) ? null : r.n"
-              @mouseleave="hover = null"
-            >
-              <button
-                class="pick"
-                :disabled="hidden.includes(r.n)"
-                :aria-pressed="lock === r.n"
-                @focus="hover = r.n"
-                @blur="hover = null"
-                @click="change(r.n)"
-              >
-                <em>{{ r.place ?? "—" }}</em>
-                <svg
-                  viewBox="0 0 36 18"
-                  width="32"
-                  aria-hidden="true"
-                  :style="{ color: byId.get(r.n)!.styles.color }"
+            <section class="legend" :aria-label="t('排序图例|Ranked legend|順位付き凡例')">
+              <div class="bar">
+                <button aria-label="−1" @click="setYear(year - 1)">‹</button><strong aria-live="polite">{{ frame.year }}{{ frame.year === 2026 ? "*" : "" }}</strong><button aria-label="+1" @click="setYear(year + 1)">›</button><button
+                  class="right"
+                  @click="
+                    raw = !raw;
+                    sync();
+                  "
                 >
-                  <path
-                    d="M0 9H36"
-                    :stroke-dasharray="byId.get(r.n)!.styles.dash"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  />
-                  <text x="18" y="13" text-anchor="middle" fill="currentColor">
-                    {{ ["●", "■", "▲", "◆"][byId.get(r.n)!.styles.shape] }}
-                  </text>
-                </svg>
-                <span>{{ name(r.n) }}{{ lock === r.n ? " ◆" : "" }}</span><b>{{ hidden.includes(r.n) ? "—" : r.text }}</b>
-              </button>
-              <button
-                class="eye"
-                :aria-label="
-                  t(hidden.includes(r.n) ? '显示|Show|表示' : '隐藏|Hide|非表示') + ' ' + name(r.n)
-                "
-                @click="hide(r.n)"
+                  {{ t(frame.raw ? "精简值|Compact|簡略値" : "查看原值|Full values|元の値") }}
+                </button>
+              </div>
+              <div class="bar caption">
+                {{ t("排名 系列|Rank Series|順位 系列")
+                }}<span class="right">{{ t("当年值 ↓|Value ↓|値 ↓") }}</span>
+              </div>
+              <div
+                v-for="r in frame.ranks"
+                :key="r.n"
+                class="rank"
+                :class="{ hot: frame.active === r.n, off: frame.hidden.includes(r.n) }"
+                :data-n="r.n"
+                @mouseenter="hover = hidden.includes(r.n) ? null : r.n"
+                @mouseleave="hover = null"
               >
-                <component :is="hidden.includes(r.n) ? EyeOff : Eye" :size="15" />
-              </button>
-            </div>
-            <p class="caption">
-              {{ visible.length }} / {{ series.length }} ·
-              {{ t("按原值降序，— 缺测|Sorted by raw value · — missing|元の値の降順 · — 欠測") }}
-            </p>
-          </section>
+                <button
+                  class="pick"
+                  :disabled="frame.hidden.includes(r.n)"
+                  :aria-pressed="frame.lock === r.n"
+                  @focus="hover = r.n"
+                  @blur="hover = null"
+                  @click="change(r.n)"
+                >
+                  <em>{{ r.place ?? "—" }}</em>
+                  <svg
+                    viewBox="0 0 36 18"
+                    width="36"
+                    aria-hidden="true"
+                    :style="{ color: frame.byId.get(r.n)!.styles.color }"
+                  >
+                    <path
+                      d="M0 9H36"
+                      :stroke-dasharray="frame.byId.get(r.n)!.styles.dash"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    />
+                    <path
+                      :d="shapes[frame.byId.get(r.n)!.styles.shape]"
+                      transform="translate(18 9)"
+                      fill="currentColor"
+                    />
+                  </svg>
+                  <span>{{ frame.name(r.n) }}{{ frame.lock === r.n ? " ◆" : "" }}</span><b>{{ frame.hidden.includes(r.n) ? "—" : r.text }}</b>
+                </button>
+                <button
+                  class="eye"
+                  :aria-label="
+                    t(frame.hidden.includes(r.n) ? '显示|Show|表示' : '隐藏|Hide|非表示') + ' ' + frame.name(r.n)
+                  "
+                  @click="hide(r.n)"
+                >
+                  <component :is="hidden.includes(r.n) ? EyeOff : Eye" :size="15" />
+                </button>
+              </div>
+              <p class="caption">
+                {{ frame.visible.length }} / {{ frame.count }} ·
+                {{ t("按原值降序，— 缺测|Sorted by raw value · — missing|元の値の降順 · — 欠測") }}
+              </p>
+            </section>
+          </div>
         </div>
         <div class="bar source">
           <RouterLink :to="'/' + lang + '/datasets/openalex/releases/' + version">OpenAlex · 2026.10.14 ↗</RouterLink>{{

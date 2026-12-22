@@ -8,7 +8,7 @@
   --atlas-rule: #cbd3ca;
   --atlas-rule-soft: #e2e5dc;
   --atlas-quiet: #5d6f70;
-  --atlas-faint: #83918d;
+  --atlas-faint: #546765;
   --atlas-display: "Iowan Old Style", "Source Serif 4", "Songti SC", "Noto Serif CJK SC",
     "Yu Mincho", "Hiragino Mincho ProN", Georgia, serif;
   --atlas-sans: Inter, "Segoe UI", "PingFang SC", "Hiragino Sans", "Yu Gothic",
@@ -81,7 +81,7 @@
   display: flex;
   flex-wrap: wrap;
   font-family: var(--atlas-mono);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 700;
   gap: 8px;
   letter-spacing: 0.13em;
@@ -119,7 +119,7 @@
 
 .atlas-lede {
   color: var(--atlas-quiet);
-  font-size: clamp(15px, 1.15vw, 17px);
+  font-size: clamp(16px, 1.15vw, 18px);
   line-height: 1.78;
   margin: 24px 0 0;
   max-width: 44em;
@@ -139,7 +139,7 @@
   border-radius: 2px;
   cursor: pointer;
   display: inline-flex;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 650;
   gap: 8px;
   justify-content: center;
@@ -189,7 +189,7 @@
   border-left: 1px solid var(--atlas-rule);
   color: var(--atlas-faint);
   font-family: var(--atlas-mono);
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.02em;
   margin-left: 3px;
@@ -213,20 +213,20 @@
 .atlas-hero-meta span {
   color: var(--atlas-faint);
   font-family: var(--atlas-mono);
-  font-size: 9px;
+  font-size: 14px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .atlas-hero-meta strong {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
 }
 
 .atlas-hero-meta p {
   border-top: 1px dotted var(--atlas-rule);
   color: var(--atlas-faint);
-  font-size: 10px;
+  font-size: 14px;
   grid-column: 1 / -1;
   line-height: 1.6;
   margin: 3px 0 0;
@@ -262,7 +262,7 @@
   display: flex;
   flex-wrap: wrap;
   font-family: var(--atlas-mono);
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 700;
   gap: 6px;
   letter-spacing: 0.09em;
@@ -282,7 +282,7 @@
   border: 1px solid #9cb8aa;
   color: var(--atlas-green);
   font-family: var(--atlas-mono);
-  font-size: 9px;
+  font-size: 14px;
   letter-spacing: 0.05em;
   padding: 3px 6px;
   white-space: nowrap;
@@ -295,7 +295,7 @@
   color: var(--atlas-quiet);
   cursor: pointer;
   font-family: var(--atlas-mono);
-  font-size: 9px;
+  font-size: 14px;
   letter-spacing: 0.02em;
   padding: 2px 0;
   white-space: nowrap;
@@ -318,7 +318,7 @@
 .atlas-plate-sub {
   color: var(--atlas-quiet);
   font-family: var(--atlas-mono);
-  font-size: 9px;
+  font-size: 14px;
   letter-spacing: 0.01em;
   margin: 6px 0 0;
 }
@@ -334,7 +334,7 @@
 .atlas-legend-label {
   color: var(--atlas-faint);
   font-family: var(--atlas-mono);
-  font-size: 9px;
+  font-size: 14px;
   letter-spacing: 0.09em;
   margin-right: 1px;
   text-transform: uppercase;
@@ -348,7 +348,7 @@
   color: var(--atlas-ink);
   cursor: pointer;
   display: inline-flex;
-  font-size: 10.5px;
+  font-size: 14px;
   gap: 6px;
   line-height: 1.2;
   padding: 4px 5px;
@@ -401,9 +401,9 @@
 }
 
 .atlas-axis text {
-  fill: #75827f;
+  fill: #506461;
   font-family: var(--atlas-sans);
-  font-size: 10.5px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
 }
@@ -411,7 +411,7 @@
 .atlas-axis .atlas-axis-unit {
   fill: var(--atlas-rust);
   font-family: var(--atlas-mono);
-  font-size: 8.5px;
+  font-size: 14px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -426,7 +426,7 @@
   color: var(--atlas-faint);
   display: grid;
   font-family: var(--atlas-mono);
-  font-size: 9px;
+  font-size: 14px;
   gap: 10px;
   grid-template-columns: auto minmax(0, 1fr) 40px;
   letter-spacing: 0.04em;
@@ -445,14 +445,14 @@
 
 .atlas-slider output {
   color: var(--atlas-ink);
-  font-size: 10px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
 
 .atlas-hint {
   color: var(--atlas-faint);
-  font-size: 9.5px;
+  font-size: 14px;
   line-height: 1.5;
   margin: 1px 0 8px 42px;
 }
@@ -475,7 +475,7 @@
 .atlas-readout-year > span {
   color: var(--atlas-faint);
   font-family: var(--atlas-mono);
-  font-size: 8.5px;
+  font-size: 14px;
   grid-column: 1 / -1;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -503,7 +503,7 @@
 
 .atlas-readout-year > small {
   color: var(--atlas-quiet);
-  font-size: 9px;
+  font-size: 14px;
   grid-column: 1 / -1;
   margin-top: 4px;
 }
@@ -522,7 +522,7 @@
   align-items: center;
   color: var(--atlas-quiet);
   display: flex;
-  font-size: 9px;
+  font-size: 14px;
   gap: 5px;
   line-height: 1.35;
   min-height: 24px;
@@ -550,14 +550,14 @@
 .atlas-readout-empty {
   align-self: center;
   color: var(--atlas-quiet);
-  font-size: 11px;
+  font-size: 14px;
   grid-column: 2;
   margin: 0;
 }
 
 .atlas-notes {
   color: var(--atlas-quiet);
-  font-size: 9.5px;
+  font-size: 14px;
   line-height: 1.6;
   padding-top: 8px;
 }
@@ -577,7 +577,7 @@
   display: flex;
   flex-wrap: wrap;
   font-family: var(--atlas-mono);
-  font-size: 8.5px;
+  font-size: 14px;
   gap: 6px 12px;
   justify-content: space-between;
   margin-top: 6px;
@@ -591,7 +591,7 @@
 .atlas-source-line a {
   color: var(--atlas-green);
   font-family: var(--atlas-sans);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -611,7 +611,7 @@
   color: var(--atlas-faint);
   cursor: pointer;
   font-family: var(--atlas-mono);
-  font-size: 8.5px;
+  font-size: 14px;
   letter-spacing: 0.04em;
   list-style-position: inside;
   padding: 6px 0 2px;
@@ -630,7 +630,7 @@
 
 .atlas-table table {
   border-collapse: collapse;
-  font-size: 9.5px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
   margin: 4px 0 8px;
   width: 100%;
@@ -638,7 +638,7 @@
 
 .atlas-table caption {
   color: var(--atlas-quiet);
-  font-size: 9px;
+  font-size: 14px;
   line-height: 1.5;
   padding: 0 0 5px;
   text-align: left;
@@ -660,7 +660,7 @@
   background: var(--atlas-panel);
   color: var(--atlas-quiet);
   font-family: var(--atlas-mono);
-  font-size: 8.5px;
+  font-size: 14px;
   font-weight: 600;
   position: sticky;
   top: 0;
@@ -707,14 +707,14 @@
 
 .atlas-ledger-cell span {
   color: var(--atlas-quiet);
-  font-size: 9.5px;
+  font-size: 14px;
   line-height: 1.4;
 }
 
 .atlas-ledger-note {
   border-top: 1px dotted var(--atlas-rule);
   color: var(--atlas-faint);
-  font-size: 9px;
+  font-size: 14px;
   grid-column: 1 / -1;
   line-height: 1.55;
   margin: 2px 0 0;
@@ -758,7 +758,7 @@
 
 .atlas-section-head .atlas-section-deck {
   color: var(--atlas-quiet);
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.7;
   margin: 0 0 2px;
   max-width: 36em;
@@ -796,7 +796,7 @@
 
 .atlas-path-heading p {
   color: var(--atlas-quiet);
-  font-size: 10.5px;
+  font-size: 14px;
   margin: 0;
 }
 
@@ -824,7 +824,7 @@
 }
 
 .atlas-path-name {
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 650;
   letter-spacing: -0.005em;
   line-height: 1.4;
@@ -832,7 +832,7 @@
 
 .atlas-path-meta {
   color: var(--atlas-quiet);
-  font-size: 10.5px;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -840,7 +840,7 @@
   border: 1px solid var(--atlas-rule);
   color: var(--atlas-faint);
   font-family: var(--atlas-mono);
-  font-size: 8px;
+  font-size: 14px;
   letter-spacing: 0.03em;
   padding: 3px 5px;
   white-space: nowrap;
@@ -848,7 +848,7 @@
 
 .atlas-chart-tag {
   color: var(--atlas-green);
-  font-size: 9.5px;
+  font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -873,7 +873,7 @@
   color: var(--atlas-quiet);
   display: inline-block;
   font-family: var(--atlas-mono);
-  font-size: 9.5px;
+  font-size: 14px;
   letter-spacing: 0.04em;
   margin-top: 11px;
   text-decoration: none;
@@ -914,7 +914,7 @@
   color: var(--atlas-rust);
   display: block;
   font-family: var(--atlas-mono);
-  font-size: 9px;
+  font-size: 14px;
   letter-spacing: 0.08em;
   margin-bottom: 18px;
 }
@@ -930,7 +930,7 @@
 
 .atlas-anatomy-grid p {
   color: var(--atlas-quiet);
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.68;
   margin: 8px 0 0;
 }
@@ -973,7 +973,7 @@
 .atlas-current-release span {
   color: var(--atlas-green);
   font-family: var(--atlas-mono);
-  font-size: 8px;
+  font-size: 14px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -987,14 +987,14 @@
 
 .atlas-current-release p {
   color: var(--atlas-quiet);
-  font-size: 10px;
+  font-size: 14px;
   margin: 0;
 }
 
 .atlas-current-release a {
   color: var(--atlas-green);
   flex: none;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -1025,21 +1025,21 @@
 }
 
 .atlas-release-name {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 650;
   transition: color 140ms ease;
 }
 
 .atlas-release-meta {
   color: var(--atlas-quiet);
-  font-size: 10.5px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
 .atlas-release-action {
   color: var(--atlas-rust);
   font-family: var(--atlas-mono);
-  font-size: 8.5px;
+  font-size: 14px;
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
@@ -1057,13 +1057,13 @@
 .atlas-lineage span {
   color: var(--atlas-ink);
   font-family: var(--atlas-mono);
-  font-size: 9px;
+  font-size: 14px;
   letter-spacing: 0.04em;
 }
 
 .atlas-lineage p {
   color: var(--atlas-faint);
-  font-size: 10px;
+  font-size: 14px;
   line-height: 1.5;
   margin: 0;
 }
@@ -1092,7 +1092,7 @@
 
 .atlas-cite-deck {
   color: var(--atlas-quiet);
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.65;
   margin: 9px 0 0;
 }
@@ -1106,7 +1106,7 @@
 .atlas-cite-box > span {
   color: var(--atlas-faint);
   font-family: var(--atlas-mono);
-  font-size: 8px;
+  font-size: 14px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -1114,7 +1114,7 @@
 .atlas-cite-box > p {
   color: var(--atlas-ink);
   font-family: var(--atlas-display);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.62;
   margin: 6px 0;
 }
@@ -1123,7 +1123,7 @@
   color: var(--atlas-green);
   display: block;
   font-family: var(--atlas-mono);
-  font-size: 8px;
+  font-size: 14px;
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
@@ -1131,7 +1131,7 @@
 .atlas-cite-box .atlas-cite-date {
   color: var(--atlas-faint);
   font-family: var(--atlas-sans);
-  font-size: 8.5px;
+  font-size: 14px;
   margin: 6px 0 0;
 }
 
@@ -1144,13 +1144,13 @@
 
 .atlas-copy-error {
   color: var(--atlas-rust);
-  font-size: 9px;
+  font-size: 14px;
   margin: 7px 0 0;
 }
 
 .atlas-cite-note {
   color: var(--atlas-faint);
-  font-size: 8.5px;
+  font-size: 14px;
   line-height: 1.55;
   margin: 9px 0 0;
 }
@@ -1193,7 +1193,7 @@
 
 .atlas-footer-brand span {
   font-family: var(--atlas-mono);
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -1201,7 +1201,7 @@
 
 .atlas-footer > p {
   color: var(--atlas-faint);
-  font-size: 9px;
+  font-size: 14px;
   line-height: 1.6;
   margin: 0;
   max-width: 620px;
@@ -1404,7 +1404,7 @@
   }
 
   .atlas-legend-item {
-    font-size: 9.5px;
+    font-size: 14px;
     padding: 4px 3px;
   }
 
@@ -1413,7 +1413,7 @@
   }
 
   .atlas-axis text {
-    font-size: 9px;
+    font-size: 14px;
   }
 
   .atlas-hint {
@@ -1433,7 +1433,7 @@
   }
 
   .atlas-readout-key {
-    font-size: 8.5px;
+    font-size: 14px;
     min-height: 21px;
   }
 
@@ -1442,7 +1442,7 @@
   }
 
   .atlas-notes {
-    font-size: 8.8px;
+    font-size: 14px;
   }
 
   .atlas-source-line {
@@ -1476,7 +1476,7 @@
   }
 
   .atlas-section-head .atlas-section-deck {
-    font-size: 12.5px;
+    font-size: 14px;
   }
 
   .atlas-path-heading {
@@ -1490,11 +1490,11 @@
   }
 
   .atlas-path-name {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .atlas-path-meta {
-    font-size: 10px;
+    font-size: 14px;
     grid-column: 1 / -1;
   }
 
@@ -1560,11 +1560,11 @@
   }
 
   .atlas-fig {
-    font-size: 8px;
+    font-size: 14px;
   }
 
   .atlas-text-button {
-    font-size: 8px;
+    font-size: 14px;
   }
 
   .atlas-readout {
@@ -1580,7 +1580,7 @@
   }
 
   .atlas-legend-item {
-    font-size: 8.8px;
+    font-size: 14px;
   }
 
   .atlas-legend-line {
@@ -1595,4 +1595,24 @@
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.atlas-landing .atlas-lede,
+.atlas-landing .atlas-section-head .atlas-section-deck,
+.atlas-landing .atlas-cite-deck,
+.atlas-landing .atlas-path-name,
+.atlas-landing .atlas-button { font-size: 16px; }
+.atlas-landing .atlas-axis text { font-size: 14px; }
+.atlas-landing .atlas-axis-unit { letter-spacing: 0; }
+.atlas-landing .atlas-plate-top,
+.atlas-landing .atlas-plate-tools { flex-wrap: wrap; gap: 8px 12px; }
+.atlas-landing .atlas-readout-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.atlas-landing .atlas-hero-meta div,
+.atlas-landing .atlas-path-row > *,
+.atlas-landing .atlas-release-row > * { min-width: 0; overflow-wrap: anywhere; }
+.atlas-landing .atlas-chart-tag, .atlas-landing .atlas-status { white-space: normal; }
+@media (max-width: 500px) {
+  .atlas-landing .atlas-readout { grid-template-columns: 1fr; gap: 10px; }
+  .atlas-landing .atlas-readout-year { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+  .atlas-landing .atlas-hero-meta { grid-template-columns: 1fr; }
 }
