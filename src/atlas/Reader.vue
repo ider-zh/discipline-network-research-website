@@ -30,6 +30,8 @@ import {
   percent,
 } from "./series";
 import Trend from "./Trend.vue";
+import Neighbors from "./Neighbors.vue";
+import { coverage, defaults } from "./degree";
 
 const props = defineProps<{ metric: Metric; lang: Language }>();
 const m = computed(() => props.metric),
@@ -43,8 +45,8 @@ const t = (s: string) => translator(props.lang)(s);
 const i = computed(() => languages.indexOf(props.lang));
 const end = computed(() => m.value.id === "cd" ? 2020 : 2026);
 const words: Record<string, string> = {
-  inDegree: "入度|In-degree|入次数",
-  outDegree: "出度|Out-degree|出次数",
+  inDegree: "入度 · 谁引用我|In-degree · Who cites it|入次数・引用元",
+  outDegree: "出度 · 我引用谁|Out-degree · Whom it cites|出次数・引用先",
   addedNodes: "新增作品|New works|新規成果",
   addedEdges: "新增引用|New citations|新規引用",
   nodes: "累计|Cumulative|累積",
@@ -126,6 +128,7 @@ const selected = computed(() =>
     ? [...(all.value && globalOK.value ? [-1] : []), ...ids.value.filter((n) => !pair.value || n !== reference.value)]
     : [-1],
 );
+const whole = computed(() => isGlobal(m.value.spec) || (globalOK.value && all.value && !ids.value.length));
 const active = computed(() => lock.value ?? hover.value);
 const visible = computed(() => series.value.filter((s) => !hidden.value.includes(s.n)));
 const ranks = computed(() =>
@@ -158,11 +161,19 @@ const tableRows = computed(() =>
     : [],
 );
 const incompatible = computed(() => route.query.v && route.query.v !== version);
+const initial = computed(() => defaults(index.value?.layers[l.value] ?? [], l.value, m.value.id));
 function preset() {
-  const list = choices.value.map((x) => x.label);
-  return l.value === "c0"
-    ? [...new Set([16, 5, 2, 10, 3, 0, 13, 12, 1, 7, ...list])].filter((n) => list.includes(n)).slice(0, 10)
-    : list.slice(0, 10);
+  return initial.value.subjects.filter((n) => !pair.value || n !== reference.value);
+}
+function resetSelection() {
+  reference.value = initial.value.ref;
+  hidden.value = [];
+  lock.value = null;
+  choose(preset());
+}
+function direction(next: number) {
+  mode.value = next;
+  sync();
 }
 const clean = (s: unknown) => [
   ...new Set(
@@ -177,16 +188,17 @@ function restore() {
   const p = route.query;
   l.value = Object.hasOwn(layers, String(p.layer)) ? (p.layer as Layer) : "c0";
   g.value = [1, 2, 3].includes(Number(p.g)) ? Number(p.g) : 0;
-  reference.value = names.value.has(Number(p.ref)) ? Number(p.ref) : index.value.layers[l.value][0].label;
+  reference.value = p.ref != null && names.value.has(Number(p.ref)) ? Number(p.ref) : initial.value.ref;
   const selection = p.targets ?? p.subjects ?? p.ids;
   ids.value =
     selection == null
       ? preset()
       : clean(selection).filter((n) => names.value.has(n) && (!pair.value || n !== reference.value));
   all.value = (p.global ?? p.all) === "1";
-  hidden.value = clean(p.hide).filter((n) => selected.value.includes(n));
+  const retained = multi.value ? selected.value : ids.value;
+  hidden.value = clean(p.hide).filter((n) => retained.includes(n));
   lock.value =
-    p.pin != null && selected.value.includes(Number(p.pin)) && !hidden.value.includes(Number(p.pin))
+    p.pin != null && retained.includes(Number(p.pin)) && !hidden.value.includes(Number(p.pin))
       ? Number(p.pin)
       : null;
   year.value = Math.max(1900, Math.min(end.value, Math.round(Number(p.at) || 2025)));
@@ -221,10 +233,29 @@ function state(same = true) {
       : {}),
   };
 }
-const to = (id: string) => ({
-  path: "/" + props.lang + "/charts/openalex/" + id,
-  query: state(id === m.value.id),
-});
+function to(id: string) {
+  const query = state(id === m.value.id);
+  // Untouched defaults should resolve at the destination (GD uses Physics).
+  // Explicit selections and the current chart's share URL remain intact.
+  const standard = preset();
+  const destination = metrics.find((entry) => entry.id === id);
+  if (id !== m.value.id && all.value && ids.value.length === 0 &&
+    destination && !allowsNetwork(destination.spec) && !isGlobal(destination.spec)) {
+    return {
+      path: "/" + props.lang + "/charts/openalex/" + id,
+      query: { ...query, global: 0, subjects: undefined, targets: undefined, ref: undefined },
+    };
+  }
+  if (id !== m.value.id && reference.value === initial.value.ref &&
+    ids.value.length === standard.length && standard.every((n) => ids.value.includes(n)) &&
+    !all.value && lock.value == null && !hidden.value.length) {
+    return {
+      path: "/" + props.lang + "/charts/openalex/" + id,
+      query: { ...query, ref: undefined, targets: undefined, subjects: undefined },
+    };
+  }
+  return { path: "/" + props.lang + "/charts/openalex/" + id, query };
+}
 let timer: ReturnType<typeof setTimeout>;
 function sync() {
   clearTimeout(timer);
@@ -271,7 +302,7 @@ function layer(e: Event) {
   remembered.set(l.value, { ids: ids.value, ref: reference.value, pin: lock.value, hide: hidden.value });
   l.value = (e.target as HTMLSelectElement).value as Layer;
   const last = remembered.get(l.value);
-  reference.value = last?.ref ?? index.value!.layers[l.value][0].label;
+  reference.value = last?.ref ?? initial.value.ref;
   lock.value = last?.pin ?? null;
   hidden.value = last?.hide ?? [];
   choose(last?.ids ?? preset(), all.value);
@@ -325,7 +356,7 @@ const placeholderRows = computed(() => {
   if (index.value) return Math.min(20, selected.value.length);
   const p = route.query;
   const fromLink = p.targets ?? p.subjects ?? p.ids;
-  const n = fromLink == null ? 10 : clean(fromLink).length;
+  const n = fromLink == null ? (pair.value ? 9 : 10) : clean(fromLink).length;
   return Math.min(20, n + Number(globalOK.value && (p.global ?? p.all) === "1"));
 });
 const requestKey = computed(() => {
@@ -572,6 +603,8 @@ function snapshot() {
     unit.value,
   ];
   return {
+    layer: l.value, g: g.value, titles, incoming: key.value === "inDegree",
+    max: m.value.id === "degree" ? titles.size - 1 : undefined,
     title: m.value.titles[i.value], id: m.value.id, end: end.value,
     unit: unit.value, unitCode: unitCode.value, year: year.value,
     active: active.value, lock: lock.value, hidden: hidden.value,
@@ -660,11 +693,14 @@ const frame = computed<Frame | undefined>((previous) => settled.value ? snapshot
               sync();
             "
           />{{ t("排除图书类及缺失类型|Exclude books & missing types|図書類・種類不明を除外") }}</label>
-          <label>{{ t("学科定义|Classification|分野定義")
+          <label v-if="!whole">{{ t("学科定义|Classification|分野定義")
           }}<select :value="l" :disabled="!index" @change="layer">
             <option v-for="(word, k) in layers" :key="k" :value="k">{{ t(word) }}</option>
           </select></label>
         </div>
+        <p v-if="whole" class="scope-note">
+          {{ t("范围为筛选后的作品全网，包含未分类作品，不按学科划分。|Scope: all filtered works, including unclassified works, regardless of discipline.|対象は条件に合う全成果です。未分類の成果も含み、分野別には集計しません。") }}
+        </p>
         <div v-if="scope === 'bfs'" class="warn">
           {{
             t(
@@ -689,7 +725,7 @@ const frame = computed<Frame | undefined>((previous) => settled.value ? snapshot
             >
               {{ t("表格|Table|表") }}
             </button>
-          <select v-if="fields.length > 1" v-model="mode" aria-label="Series" @change="sync">
+          <select v-if="fields.length > 1" v-model="mode" :aria-label="t('指标方向或类型|Direction or type|方向または種類')" @change="sync">
             <option v-for="(k, j) in fields" :key="k" :value="j">{{ t(words[k] || k) }}</option>
           </select>
           <select v-if="scope === 'bands'" v-model="bin" aria-label="Degree" @change="sync">
@@ -698,11 +734,12 @@ const frame = computed<Frame | undefined>((previous) => settled.value ? snapshot
           <button @click="citation">↗ {{ t("分享|Share|共有") }}</button><button :disabled="!settled || !series.length" @click="csv">↓ CSV</button>
           <div v-if="multi" class="bar quick">
             <button class="accent" @click="compare">
-              ＋ {{ t("选择学科|Disciplines|分野を選択") }} · {{ index ? selected.length : "…" }}
+              ＋ {{ whole ? t("比较学科|Compare disciplines|分野を比較") : t("选择学科|Disciplines|分野を選択") }}
+              <template v-if="!whole"> · {{ index ? selected.length : "…" }}</template>
             </button>
-            <button @click="choose(preset())">{{ t("恢复 10 科|Reset 10|10分野に戻す") }}</button>
-            <button @click="choose(choices.map((x) => x.label))">{{ t("全选|All|全選択") }}</button>
-            <button @click="choose([])">{{ t("清空|Clear|クリア") }}</button>
+            <button v-if="!whole" @click="resetSelection">{{ t("恢复默认|Reset|初期設定") }}</button>
+            <button v-if="!whole" @click="choose(choices.map((x) => x.label))">{{ t("全选|All|全選択") }}</button>
+            <button v-if="!whole" @click="choose([])">{{ t("清空|Clear|クリア") }}</button>
           </div>
         </div>
         <label v-if="pair">{{ t("固定参照|Reference|基準分野") }}
@@ -717,8 +754,11 @@ const frame = computed<Frame | undefined>((previous) => settled.value ? snapshot
           <div v-else-if="busy" class="update"><span role="status">
             {{ t(frame ? "更新中 · 上次结果|Updating · previous results|更新中・前回の結果" : "读取年度序列…|Loading annual series…|年次データを読込中…") }}</span>
           </div>
-          <div v-if="!frame" class="sheet skeleton" aria-hidden="true">
-            <div class="canvas"><div class="grid-placeholder"></div></div>
+          <div v-if="!frame" class="sheet skeleton" :data-metric="m.id" aria-hidden="true">
+            <div class="canvas">
+              <div v-if="m.id === 'degree'" class="breadth-placeholder"></div>
+              <div class="grid-placeholder"></div>
+            </div>
             <div class="legend"><div v-for="j in placeholderRows" :key="j"></div></div>
           </div>
           <div v-else class="sheet" :class="{ stale: !settled, refreshed: fade }" :inert="!settled || undefined" :data-metric="frame.id" :data-group="frame.group" @keydown="keydown">
@@ -733,6 +773,19 @@ const frame = computed<Frame | undefined>((previous) => settled.value ? snapshot
                   )
                 }}</span>
               </div>
+              <Neighbors
+                v-if="frame.max && frame.visible.length"
+                :lang="lang"
+                :lock="frame.lock"
+                :names="frame.titles"
+                :rows="frame.visible"
+                :year="frame.year"
+                :group="frame.g"
+                :layer="frame.layer"
+                :incoming="frame.incoming"
+                @direction="direction"
+                @year="setYear"
+              />
               <p v-if="!frame.visible.length" class="empty">
                 {{ t("暂无可见系列|No visible series|表示中の系列なし") }}
                 <button @click="frame.count ? hide(hidden[0]) : compare()">
@@ -764,6 +817,7 @@ const frame = computed<Frame | undefined>((previous) => settled.value ? snapshot
                 :end="frame.end"
                 :label="frame.title"
                 :integral="['w', 'd', 'e'].includes(frame.unitCode)"
+                :degree-max="frame.max"
                 :active="frame.active"
                 @year="setYear"
                 @pin="change"
@@ -802,7 +856,7 @@ const frame = computed<Frame | undefined>((previous) => settled.value ? snapshot
               </div>
               <div class="bar caption">
                 {{ t("排名 系列|Rank Series|順位 系列")
-                }}<span class="right">{{ t("当年值 ↓|Value ↓|値 ↓") }}</span>
+                }}<span class="right">{{ frame.max ? t("邻居数 · 覆盖率|Count · Coverage|分野数・接続率") : t("当年值 ↓|Value ↓|値 ↓") }}</span>
               </div>
               <div
                 v-for="r in frame.ranks"
@@ -840,7 +894,9 @@ const frame = computed<Frame | undefined>((previous) => settled.value ? snapshot
                       fill="currentColor"
                     />
                   </svg>
-                  <span>{{ frame.name(r.n) }}{{ frame.lock === r.n ? " ◆" : "" }}</span><b>{{ frame.hidden.includes(r.n) ? "—" : r.text }}</b>
+                  <span>{{ frame.name(r.n) }}{{ frame.lock === r.n ? " ◆" : "" }}</span><b v-if="frame.max && !frame.hidden.includes(r.n) && r.x != null" class="degree-value">
+                    {{ r.text }}/{{ frame.max }} <span>{{ coverage(r.x, frame.max) }}</span>
+                  </b><b v-else>{{ frame.hidden.includes(r.n) ? "—" : r.text }}</b>
                 </button>
                 <button
                   class="eye"
@@ -859,6 +915,9 @@ const frame = computed<Frame | undefined>((previous) => settled.value ? snapshot
             </section>
           </div>
         </div>
+        <p v-if="m.id === 'degree'" class="scope-note">
+          {{ t("邻居数衡量连接广度，不代表引用强度。上限是同层学科总数减 1。点图例锁定学科，再查看邻居与次数。|Neighbor counts measure breadth, not citation volume. The maximum excludes the discipline itself. Pin a legend entry to inspect its neighbors.|分野数はつながりの広さを示し、引用の多さは示しません。上限は同階層の総分野数から1を引いた値です。凡例で分野を固定すると、相手分野別の引用数を確認できます。") }}
+        </p>
         <div class="bar source">
           <RouterLink :to="'/' + lang + '/datasets/openalex/releases/' + version">OpenAlex · 2026.10.14 ↗</RouterLink>{{
             t(
@@ -869,8 +928,17 @@ const frame = computed<Frame | undefined>((previous) => settled.value ? snapshot
         <div class="method">
           <section>
             <h3>{{ t("计算与解读|How to read this|計算と解釈") }}</h3>
-            <V2Formula :expression="formula" />
-            <p>{{ lang === "zh" ? m.spec.symbols + " " + m.spec.limit : method }}</p>
+            <details v-if="m.id === 'degree'">
+              <summary>{{ t("如何计算邻居数与覆盖率|Counting neighbors and coverage|分野数と接続率の計算") }}</summary>
+              <V2Formula :expression="formula" />
+              <p>{{ t("A 是所看学科，B 是同层其他学科。w 的第一个下标是施引方，第二个是被引方。方括号内为真计 1，否则计 0。排除 A 自身，多标签引用按两端标签组合全计。|A is the focal discipline and B another discipline at the same level. In w, the first index cites the second. Brackets count 1 if true and 0 otherwise. Exclude A itself and count each label pair in full.|A は対象分野、B は同じ階層の他分野です。w の第1添字が引用元、第2添字が引用先です。角括弧の条件を満たせば1、満たさなければ0。自分野を除き、複数ラベルの組み合わせをすべて数えます。") }}</p>
+              <V2Formula expression="C_A = 100 \cdot d_A / (K-1) \%" />
+              <p>{{ t("K 是同层学科总数，与图例选了几科无关。例：在 19 科中，一科引用 A 一次，另一科引用 A 一百次，若没有其他来源，A 的入度为 2，覆盖率是 2/18 ≈ 11.1%。出度反转方向。|K counts all disciplines at this level, including unselected ones. Example: of 19 disciplines, one cites A once and another 100 times. With no other sources, A has in-degree 2 and coverage 2/18 ≈ 11.1%. Reverse the direction for out-degree.|K は未選択の分野を含む同階層の総分野数です。例として全19分野のうち、ある分野が A を1回、別の分野が100回引用し、他に引用元がなければ、入次数は2、接続率は2/18 ≈ 11.1%です。出次数では向きを逆にします。") }}</p>
+            </details>
+            <template v-else>
+              <V2Formula :expression="formula" />
+              <p>{{ lang === "zh" ? m.spec.symbols + " " + m.spec.limit : method }}</p>
+            </template>
             <p v-if="scope === 'bfs'">
               {{
                 t(
@@ -894,7 +962,7 @@ const frame = computed<Frame | undefined>((previous) => settled.value ? snapshot
         </div>
       </template>
     </article>
-    <dialog ref="picker">
+    <dialog v-if="multi" ref="picker">
       <div class="bar">
         <h2>{{ t("比较学科|Compare disciplines|分野を比較") }}</h2>
         <button class="right" aria-label="Close" @click="picker?.close()">×</button>

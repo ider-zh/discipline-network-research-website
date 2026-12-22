@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from "vue";
+import { degreeTicks } from "./degree";
 import { shapes, pretty, type Series } from "./series";
 const props = defineProps<{
   series: Series[];
@@ -7,6 +8,7 @@ const props = defineProps<{
   end: number;
   active: number | null;
   integral: boolean;
+  degreeMax?: number;
   label: string;
 }>();
 const emit = defineEmits<{ year: [number]; hover: [number | null]; pin: [number] }>();
@@ -22,7 +24,8 @@ onMounted(() => {
 });
 onUnmounted(() => ro.disconnect());
 const height = computed(() => (width.value < 450 ? 245 : width.value < 660 ? 340 : 412));
-const axis = computed(() => {
+const scale = computed(() => {
+  if (props.degreeMax) return { low: 0, high: props.degreeMax, ticks: degreeTicks(props.degreeMax) };
   let low = Infinity,
     high = -Infinity;
   for (const s of props.series)
@@ -45,6 +48,11 @@ const axis = computed(() => {
   const ticks = Array.from({ length: 1 + Math.round((high - low) / step) }, (_, i) =>
     Number((low + i * step).toPrecision(12)),
   );
+  return { low, high, ticks };
+});
+const axis = computed(() => {
+  const { ticks, low, high } = scale.value;
+  const step = ticks[1] - ticks[0];
   const labels = ticks.map((v) =>
     pretty(v, Math.max(4, Math.ceil(Math.log10(Math.abs(v / step) || 1)) + 2)),
   );

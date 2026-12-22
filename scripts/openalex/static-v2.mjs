@@ -1,4 +1,5 @@
 // Repack only the reviewed display JSON. The build consumes these files offline.
+import { buildNeighbors } from "./neighbors.mjs";
 import { createHash } from "node:crypto";
 import { brotliCompressSync, brotliDecompressSync, constants } from "node:zlib";
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, existsSync, lstatSync } from "node:fs";
@@ -124,6 +125,11 @@ else if (command === "build" || command === "dev") {
       version, snapshot: "20261014", complete: true, files: count, sha256: manifest.sha256,
     }), { flag: "wx" });
     if (!build) writeFileSync(join(out, ".complete"), sha(readFileSync(join(packs, "manifest.json"))));
+  }
+  const neighbors = join(base, "data", "openalex", "neighbors-" + version);
+  if (build || !existsSync(join(neighbors, ".complete"))) {
+    buildNeighbors(out, neighbors);
+    if (!build) writeFileSync(join(neighbors, ".complete"), version);
   }
   if (build) {
     let n = 0, largest = 0;

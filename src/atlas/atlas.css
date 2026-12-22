@@ -785,3 +785,26 @@
   .atlas .brandmark { font-size: 17px; }
   .mast nav { gap: 6px; }
 }
+
+.reader .scope-note { color: #38555b; font-size: 16px; line-height: 1.6; margin: 10px 0; }
+.reader .degree-value { text-align: right; white-space: nowrap; }
+.reader .degree-value span { display: inline-block; color: var(--green); min-width: 58px; font-size: 14px; }
+.reader .actions select { max-width: 100%; }
+.reader .quick:has(> :only-child) { display: flex; }
+.reader .controls label:nth-child(2):last-child { width: auto; margin-left: 0; justify-content: start; }
+.reader .sheet[data-metric="degree"] .trend { margin-top: 10px; }
+.reader .sheet[data-metric="degree"] .pick b { max-width: none; }
+.reader .sheet[data-metric="degree"] .caption { align-items: baseline; }
+@media (max-width: 420px), (min-width: 861px) and (max-width: 1440px) {
+  .reader .degree-value span { display: block; }
+  .reader .sheet[data-metric="degree"] .rank { min-height: 48px; }
+}
+@media (max-height: 810px) {
+  .reader .sheet[data-metric="degree"] .canvas { position: static; }
+}
+
+.reader .breadth-placeholder { height: 105px; margin-top: 23px; background: #edf4ee; }
+.reader .breadth-placeholder + .grid-placeholder { margin-top: 10px; }
+@media (max-width: 700px) {
+  .reader .sheet[data-metric="degree"] .canvas { position: static; }
+}

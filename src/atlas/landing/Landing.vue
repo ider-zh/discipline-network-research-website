@@ -662,7 +662,11 @@ onBeforeUnmount(() => {
           <p>{{ t.chart.partialNote }} {{ t.chart.missingNote }}</p>
           <div class="atlas-source-line">
             <span>{{ t.chart.source }}</span>
-            <RouterLink :to="chartHref">{{ t.chart.open }} →</RouterLink>
+            <RouterLink
+              :to="visibleSeries.length === chartSeries.length
+                ? { path: basePath + '/charts/openalex/population', query: { at: lockedYear, g: data.group.id } }
+                : chartHref"
+            >{{ t.chart.open }} →</RouterLink>
           </div>
         </figcaption>
 
