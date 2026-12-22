@@ -19,6 +19,10 @@ export default defineConfig({
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },
   build: {
+    // Isolate lazy modules from earlier HTML responses cached at asset URLs.
+    rollupOptions: {
+      output: { chunkFileNames: "assets/atlas/[name]-[hash].js" },
+    },
     sourcemap: false,
     target: "es2020",
   },
