@@ -5,6 +5,10 @@ import { Eye, EyeOff, PanelLeft, Maximize2, Minimize2 } from "lucide-vue-next";
 import { type Layer } from "../data/v2";
 import { allowsNetwork, isGlobal } from "../data/v2Charts";
 import { binTitle, lower } from "../data/v2Bands";
+import NetworkGuide from "./NetworkGuide.vue";
+import basic from "./guide1.json";
+import relations from "./guide2.json";
+import advanced from "./guide3.json";
 import V2Formula from "../components/V2Formula.vue";
 import {
   headings,
@@ -543,6 +547,8 @@ const formula = computed(() => {
   if (m.value.id === "internal" && mode.value) return String.raw`\Delta w_{AA,t}=w_{AA,t}-w_{AA,t-1}`;
   return original;
 });
+const guides: Record<string, Record<Language, string[]>> = { ...basic, ...relations, ...advanced };
+const guide = computed(() => guides[m.value.id][props.lang]);
 const method = computed(() =>
   t(
     (
@@ -662,15 +668,7 @@ const frame = computed<Frame | undefined>((previous) => settled.value ? snapshot
         </button>
       </div>
       <h1>{{ m.titles[i] }}</h1>
-      <p class="intro">
-        {{
-          m.id === "normalized"
-            ? t(
-              "各学科内部，引用连接在作品之间分布得有多均匀？|How evenly are citation links distributed among works in each discipline?|各分野の研究成果間で、引用のつながりはどれほど均等に分布しているか。",
-            )
-            : m.notes[i]
-        }}
-      </p>
+      <p class="intro">{{ guide[0] }}</p>
       <div v-if="incompatible">
         {{ t("此版本不可用|Version not available|この版は利用できません") }} ·
         <RouterLink :to="{ path: route.path }">{{ version }}</RouterLink>
@@ -928,6 +926,14 @@ const frame = computed<Frame | undefined>((previous) => settled.value ? snapshot
         <div class="method">
           <section>
             <h3>{{ t("计算与解读|How to read this|計算と解釈") }}</h3>
+            <div class="reading-guide">
+              <p>{{ guide[1] }}</p>
+              <div class="worked-example">
+                <strong>{{ t("算一算 · 示例数据|Worked example · Illustrative data|計算例 · 説明用のデータ") }}</strong>
+                <p>{{ guide[2] }}</p>
+              </div>
+              <p><strong>{{ t("读图提示|Reading the chart|読み取りのヒント") }}</strong>&#12288;{{ guide[3] }}</p>
+            </div>
             <details v-if="m.id === 'degree'">
               <summary>{{ t("如何计算邻居数与覆盖率|Counting neighbors and coverage|分野数と接続率の計算") }}</summary>
               <V2Formula :expression="formula" />
@@ -935,10 +941,11 @@ const frame = computed<Frame | undefined>((previous) => settled.value ? snapshot
               <V2Formula expression="C_A = 100 \cdot d_A / (K-1) \%" />
               <p>{{ t("K 是同层学科总数，与图例选了几科无关。例：在 19 科中，一科引用 A 一次，另一科引用 A 一百次，若没有其他来源，A 的入度为 2，覆盖率是 2/18 ≈ 11.1%。出度反转方向。|K counts all disciplines at this level, including unselected ones. Example: of 19 disciplines, one cites A once and another 100 times. With no other sources, A has in-degree 2 and coverage 2/18 ≈ 11.1%. Reverse the direction for out-degree.|K は未選択の分野を含む同階層の総分野数です。例として全19分野のうち、ある分野が A を1回、別の分野が100回引用し、他に引用元がなければ、入次数は2、接続率は2/18 ≈ 11.1%です。出次数では向きを逆にします。") }}</p>
             </details>
-            <template v-else>
+            <details v-else :key="m.id">
+              <summary>{{ t("计算公式与符号|Formula and notation|計算式と記号") }}</summary>
               <V2Formula :expression="formula" />
               <p>{{ lang === "zh" ? m.spec.symbols + " " + m.spec.limit : method }}</p>
-            </template>
+            </details>
             <p v-if="scope === 'bfs'">
               {{
                 t(
@@ -946,14 +953,7 @@ const frame = computed<Frame | undefined>((previous) => settled.value ? snapshot
                 )
               }}
             </p>
-            <details>
-              <summary>{{ t("筛选口径与局限|Filters & limitations|条件と限界") }}</summary>
-              {{
-                t(
-                  "XPAC 关闭时仅保留核心作品。清理类型时去空白、缺失及忽略大小写含 book 的类型。L1 直接得分 ≥ 0.3，L0 取直接达标与达标 L1 全部父级并集。Topics 所有标签映射并在各层去重。学科全计数，切换分类不改变全网。|XPAC off keeps core works only. Remove blanks, missing types and any case-insensitive book match. L1 uses scores ≥ 0.3. L0 unites direct matches and all qualifying L1 parents. Map all Topics and deduplicate per level. Full counting by discipline never changes the global graph.|XPAC を外すと中核成果のみ。種類不明、空白、大小文字を問わず book を含む種類を除外。L1 は直接スコア0.3以上、L0 は直接該当と該当 L1 の全親分野の和集合。全 Topics を階層別に重複排除し各分野に全数計上。全体の値は不変。",
-                )
-              }}
-            </details>
+            <NetworkGuide :lang="lang" />
           </section>
           <section>
             <h3>{{ t("相关指标|Related indicators|関連指標") }}</h3>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, ref, watch, onMounted, onUnmounted, nextTick } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import NetworkGuide from "./NetworkGuide.vue";
 import { Search, ArrowUpRight } from "lucide-vue-next";
 import {
   languages,
@@ -105,6 +106,7 @@ watch(
     <main v-else class="directory">
       <div class="folio">DISCIPLINE ATLAS / {{ t("指标目录|Indicator index|指標一覧") }}</div>
       <h1>{{ page === "charts" ? t("指标未找到|Unknown indicator|指標がありません") : title }}</h1>
+      <NetworkGuide v-if="dataset === 'openalex' && page === 'datasets'" :lang="lang" />
       <template v-if="route.params.version">
         <h2>{{ route.params.version }}</h2>
         <p v-if="route.params.version === '20261014-v2-rc2d8'">

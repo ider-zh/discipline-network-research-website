@@ -1,0 +1,142 @@
+{
+  "degree": {
+    "zh": [
+      "有多少个其他学科引用了本学科？本学科又引用了多少个其他学科？",
+      "沿着引用箭头看，指向本学科的其他学科数是入度，本学科指向的其他学科数是出度。每个方向上，同一学科只算一次。统计范围包括同层所有其他学科，即使你只选了几条线。",
+      "物理学引用数学 3 次、化学 2 次，医学引用物理学 8 次。物理学的出度是 2（数学、化学），入度是 1（医学）。",
+      "Concepts 一级共有 19 科，扣除自己最多有 18 个邻居。入度 18 表示其余各科都引用过它。若十科历年都为 18，十条线就会重合在上限。比较次数可看「跨学科引用权重」。"
+    ],
+    "en": [
+      "How many other disciplines cite this one, and how many does it cite?",
+      "Follow the arrows. In-degree counts distinct disciplines that cite this one. Out-degree counts distinct disciplines it cites. Each other discipline counts once per direction, even if you left it off the chart.",
+      "Physics cites mathematics 3 times and chemistry twice. Medicine cites physics 8 times. Physics has an out-degree of 2 (mathematics and chemistry) and an in-degree of 1 (medicine).",
+      "Concepts L0 has 19 disciplines, so each has at most 18 neighbors. An in-degree of 18 means all the others have cited it. If ten lines stay at 18 every year, they overlap at the top. See Citation strength to compare citation counts."
+    ],
+    "ja": [
+      "この分野を引用した分野はいくつあり、この分野はいくつの分野を引用したのでしょうか？",
+      "引用の矢印に沿って、この分野を引用した他分野の数を入次数、この分野が引用した他分野の数を出次数とします。方向ごとに同じ分野は一度だけ数えます。グラフで選択していない同じ階層の分野も対象です。",
+      "物理学が数学を3回、化学を2回引用し、医学が物理学を8回引用しました。物理学の出次数は2（数学、化学）、入次数は1（医学）です。",
+      "Concepts の第1階層には19分野あり、自分を除くと最大18分野です。入次数18なら他の全分野から引用されています。10分野が毎年18なら、10本の線が上端で重なります。回数は「分野間引用重み」で比較できます。"
+    ]
+  },
+  "weight": {
+    "zh": [
+      "一个学科从其他学科获得了多少次引用，又引用了其他学科多少次？",
+      "把其他学科引用本学科的次数加起来，得到入权重。把本学科引用其他学科的次数加起来，得到出权重。排除学科内引用，双方每种不同的跨科标签组合各计一次。",
+      "物理学引用数学 3 次、化学 2 次，出权重为 3 + 2 = 5。若再引用数学 100 次，出权重增至 105，出向邻居仍只有 2 个。",
+      "邻居数相同的学科，引用次数可能相差很大。一条作品引用可能涉及多组学科，权重总和因此可能超过原始引用条数。"
+    ],
+    "en": [
+      "How many citations does a discipline receive from other disciplines, and how many does it send out?",
+      "Add up citations from other disciplines for incoming strength. Add up citations to other disciplines for outgoing strength. Count each distinct cross-discipline label pairing once per citation. Leave out within-discipline pairs.",
+      "Physics cites mathematics 3 times and chemistry twice. Its outgoing strength is 3 + 2 = 5. Another 100 citations to mathematics raise it to 105, with just 2 outgoing neighbors throughout.",
+      "Two disciplines with the same number of neighbors can have very different citation totals. One citation between works can contribute to several discipline pairs, so the sum can exceed the original citation count."
+    ],
+    "ja": [
+      "他分野から何回引用され、他分野を何回引用したのでしょうか？",
+      "他分野からの引用回数を合計したものが入重み、他分野への引用回数を合計したものが出重みです。1件の引用につき、異なる分野のラベルの組み合わせごとに1回数え、同じ分野内の引用は除きます。",
+      "物理学が数学を3回、化学を2回引用すると、出重みは3 + 2 = 5です。数学をさらに100回引用すると、出重みは105に増えますが、引用先は2分野のままです。",
+      "つながる分野の数が同じでも、引用回数には大きな差が出ます。1件の引用が複数の分野の組み合わせに入るため、合計が元の引用件数を上回ることがあります。"
+    ]
+  },
+  "flows": {
+    "zh": [
+      "选定两个学科后，谁引用了谁？两个方向各有多少次？",
+      "箭头从写出参考文献的作品指向被引用的作品。把两端的学科标签逐一配对，每个组合计一次，分别累加 A → B 和 B → A。",
+      "计算机科学引用数学 1,000 次，数学引用计算机科学 200 次。前一个方向的次数是反向的 1,000 ÷ 200 = 5 倍。",
+      "计算机科学 → 数学表示计算机科学作品参考了数学成果。两边的发文规模和参考文献数量也会影响差距。"
+    ],
+    "en": [
+      "Which way do citations go between two disciplines, and how many go each way?",
+      "Draw an arrow from the citing work to the work it references. Pair each discipline on the first work with each on the second. Count each pairing once and keep A → B and B → A separate.",
+      "Computer science cites mathematics 1,000 times. Mathematics cites computer science 200 times. The first direction has 1,000 ÷ 200 = 5 times as many citations.",
+      "Computer science → mathematics means computer science works drew on mathematics research. Differences in publication volume and reference list length can also affect the gap."
+    ],
+    "ja": [
+      "二つの分野の間で、どちらがどちらを何回引用したのでしょうか？",
+      "引用した文献から引用された文献へ矢印を引きます。両端の分野ラベルをすべて組み合わせ、各組を1回ずつ数えます。A → B と B → A は別々に集計します。",
+      "計算機科学が数学を1,000回、数学が計算機科学を200回引用した場合、前者は後者の1,000 ÷ 200 = 5倍です。",
+      "計算機科学 → 数学は、計算機科学の文献が数学の研究成果を参照したことを示します。発表された文献の数や参考文献リストの長さも差に影響します。"
+    ]
+  },
+  "overlap": {
+    "zh": [
+      "有多少部作品同时属于这两个学科？",
+      "分别列出截至当年属于两个学科的作品。按作品编号找出两份名单中都有的作品，每部只计一次。",
+      "物理学有 A、B、C、D，数学有 C、D、E、F。两份名单里都有 C 和 D，所以共同归属作品为 2 部。",
+      "两科交换位置，结果相同。作品只要同时具有两个标签就会计入，无需发生引用。比较不同学科对时，也要考虑各科本身的规模。"
+    ],
+    "en": [
+      "How many works belong to both disciplines?",
+      "List the works in each discipline up to that year. Match the lists by work ID and count each shared ID once.",
+      "Physics has A, B, C and D. Mathematics has C, D, E and F. Both lists contain C and D, so the overlap is 2 works.",
+      "Swapping the disciplines gives the same answer. A work needs both labels to count, even if it has no citations. Larger disciplines have more opportunities to overlap."
+    ],
+    "ja": [
+      "両方の分野に属する文献は何件あるのでしょうか？",
+      "その年までの文献を分野ごとに一覧にします。文献IDを照合し、両方の一覧にあるIDを一度ずつ数えます。",
+      "物理学にA、B、C、Dがあり、数学にC、D、E、Fがある場合、共通するのはCとDの2件です。",
+      "二つの分野を入れ替えても結果は同じです。引用がなくても両方のラベルがあれば集計に入ります。比較の際は各分野の文献数も考慮しましょう。"
+    ]
+  },
+  "gd": {
+    "zh": [
+      "引用物理学的作品，也常常引用数学吗？",
+      "用 OpenAlex 引用记录，分别列出引用过两科的来源作品，每科每部只记一次。数出同时在两份名单里的作品。用较大名单的数量除以共同数，再用当年全部作品数（含未分类和孤立作品）除以较小名单的数量。将两个比值分别取对数，用前者除以后者。",
+      "假设共有 1,000 部作品，两科各有 100 部来源作品。若有 80 部共同来源，距离为 ln(100/80) ÷ ln(1,000/100) ≈ 0.097。共同来源降至 10 部，距离增至 1。",
+      "距离越小，引用来源越相似。交换两科结果相同，距离可以超过 1。任一名单为空、没有共同来源或公式分母为零时留空。"
+    ],
+    "en": [
+      "Do the works that cite physics often cite mathematics too?",
+      "Use OpenAlex to list the works citing each discipline, once per list. Count the works on both lists. Divide the larger list size by the shared count. Then divide all works that year, including unclassified and isolated works, by the smaller list size. Take the logarithm of each ratio and divide the first result by the second.",
+      "Of 1,000 works, 100 cite each discipline. With 80 shared sources, the distance is ln(100/80) ÷ ln(1,000/100) ≈ 0.097. With just 10 shared sources, it rises to 1.",
+      "Smaller distances mean more similar citing groups. Swapping disciplines leaves the result unchanged. Values can exceed 1. An empty list, no shared sources or a zero denominator leaves a gap."
+    ],
+    "ja": [
+      "物理学を引用する文献は、数学もよく引用するのでしょうか？",
+      "OpenAlex で各分野を引用した文献を一覧にし、各一覧で重複を除きます。長い方の件数を両方にある件数で割ります。次に、その年までの全文献数（未分類・孤立文献を含む）を短い方の件数で割ります。二つの比の対数を取り、前者を後者で割ります。",
+      "全1,000件のうち、各分野を引用する文献がそれぞれ100件あり、80件が共通なら、距離は ln(100/80) ÷ ln(1,000/100) ≈ 0.097 です。共通分が10件に減ると距離は1になります。",
+      "距離が小さいほど引用元が似ています。分野を入れ替えても値は同じで、1を超えることもあります。一覧が空、共通分がゼロ、または分母がゼロの場合は空欄です。"
+    ]
+  },
+  "entropy": {
+    "zh": [
+      "引用联系集中在少数作品上，还是分散在许多作品之间？",
+      "把引用画成线，忽略方向，互引只画一条线。随机抽一个线头，落到某部作品的概率 p 等于它的线头数除以全部线头数。概率越低，猜中越难。用 log₂(1/p) 表示难度，再按各自的概率加权平均。",
+      "5 部作品连着 4 条线，共 8 个线头。如果中心作品占 4 个，另外 4 部各占 1 个，熵为 ½ × 1 + 4 × ⅛ × 3 = 2 比特。若 5 部作品排成一条链，线头数为 1、2、2、2、1，熵升至 2.25 比特。",
+      "同等规模下，连接越均匀，通常就越难猜中，熵也越高。没有连线时留空。比较规模不同的学科，可同时查看归一化结构熵。"
+    ],
+    "en": [
+      "Do a few works attract most connections, or are connections widely spread?",
+      "Draw one line per connected pair, even if the works cite each other. Pick a line end at random. The chance p of landing on a work is its share of all line ends. Rarer outcomes are harder to guess. Measure that difficulty as log₂(1/p) and average it using each outcome’s probability as its weight.",
+      "Four lines linking 5 works have 8 ends. In a star the center has 4 ends and the other works have 1 each. Entropy is ½ × 1 + 4 × ⅛ × 3 = 2 bits. In a chain the counts are 1, 2, 2, 2, 1 and entropy rises to 2.25 bits.",
+      "For similar network sizes, a more even spread makes the outcome harder to guess and raises entropy. No connections leave a gap. See Normalized entropy when sizes differ."
+    ],
+    "ja": [
+      "つながりは少数の文献に集中していますか、それとも多くの文献に分散していますか？",
+      "引用の向きを無視し、相互引用も1本の線で結びます。線の端を無作為に一つ選ぶと、ある文献に当たる確率 p は、その文献に集まる端の数を端の総数で割った値です。当てにくさを log₂(1/p) とし、それぞれの確率で重みを付けて平均します。",
+      "5件を結ぶ4本の線には端が8個あります。中心に4個、他の4件に各1個なら、エントロピーは ½ × 1 + 4 × ⅛ × 3 = 2 ビットです。鎖状に並べて端の数が1、2、2、2、1になると、2.25ビットに上がります。",
+      "規模が同じなら、つながりが均等なほど予測が難しく、値が高くなります。線がない場合は空欄です。規模が違う分野の比較には正規化構造エントロピーも役立ちます。"
+    ]
+  },
+  "normalized": {
+    "zh": [
+      "学科大小不同，怎样比较它们的引用联系分布得是否均匀？",
+      "就像把不同满分的考试成绩换算成得分比例。先数出至少有一条连线的作品数 n。若每部作品拥有同样多的线头，结构熵就达到理论最高值 log₂(n)。用实际结构熵除以这个最高值。",
+      "学科 A 的结构熵为 18 比特，最高 20 比特，得 18 ÷ 20 = 0.90。学科 B 得 15 ÷ 16 = 0.9375。B 的原始熵较低，却更接近自己的最高值。",
+      "越接近 1，参与连接的作品之间分布越均匀。值较低代表联系较集中。孤立作品不参与计算，没有连线时留空。这个数值无法衡量科研质量。"
+    ],
+    "en": [
+      "How evenly are connections spread when disciplines differ in size?",
+      "Think of comparing test scores when the tests have different maximum marks. Count the works with at least one connection, n. If each has an equal share of line ends, entropy reaches its theoretical maximum of log₂(n). Divide actual entropy by this maximum.",
+      "Discipline A scores 18 bits out of 20, or 18 ÷ 20 = 0.90. Discipline B scores 15 ÷ 16 = 0.9375. B has lower raw entropy yet comes closer to its own maximum.",
+      "Near 1, connections are evenly spread among connected works. Lower values indicate concentration. Isolated works are excluded. No connections leave a gap. This score cannot measure research quality."
+    ],
+    "ja": [
+      "規模の異なる分野で、つながりの均等さをどう比較できるでしょうか？",
+      "満点が違う試験の得点率を比べるのと同じ考え方です。つながりが一つ以上ある文献を n 件とします。線の端が各文献に均等に分かれると、エントロピーは理論上の最大値 log₂(n) に達します。実際の値をこの最大値で割ります。",
+      "分野Aは最大20ビットのうち18ビットで、18 ÷ 20 = 0.90です。分野Bは15 ÷ 16 = 0.9375です。元の値が低いBの方が、自分の最大値に近づいています。",
+      "1に近いほどつながりは均等で、低いほど集中しています。孤立した文献は除き、線がない場合は空欄です。この値で研究の質は判断できません。"
+    ]
+  }
+}

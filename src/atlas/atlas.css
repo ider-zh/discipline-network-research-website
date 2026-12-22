@@ -808,3 +808,8 @@
 @media (max-width: 700px) {
   .reader .sheet[data-metric="degree"] .canvas { position: static; }
 }
+
+.reader .reading-guide { line-height: 1.8; overflow-wrap: anywhere; }
+.reader .worked-example { padding: 14px 18px; border-left: 3px solid var(--green); background: #e8eee8; }
+.reader .worked-example strong { color: var(--green); }
+.reader .worked-example p { margin: 4px 0 0; }

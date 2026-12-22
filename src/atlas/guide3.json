@@ -1,0 +1,102 @@
+{
+  "bands": {
+    "zh": [
+      "有多少作品从未被引用？有多少作品被引用了几十次？",
+      "每年为每部作品数两个数。入度是有多少部其他作品引用它，出度是它引用了多少部其他作品。选定方向后，把作品按次数分组，连次数为零的也算上。选单个学科时，只数该学科作品之间的引用。",
+      "假设 6 篇论文分别被引 0、0、1、3、8、25 次。为方便手算，分成四组。未被引的有 2 篇，被引 1～4 次的有 2 篇，5～9 次的有 1 篇，10 次及以上的有 1 篇。合计 2＋2＋1＋1＝6 篇。",
+      "每条线表示落在某个次数区间里的作品数。某篇论文今年被引 3 次，明年累计被引 8 次，就会从一组移到另一组。因此即使作品总量增长，某组的数量也可能减少。"
+    ],
+    "en": [
+      "How many works have never been cited? How many have dozens of citations?",
+      "Each year, count how many other works cite each work (in-degree) and how many other works it cites (out-degree). Pick a direction and group works by count, including zero. For a single discipline, count only citations between works in that discipline.",
+      "Suppose six papers have 0, 0, 1, 3, 8 and 25 citations. Using four simple ranges, two have none, two have 1–4, one has 5–9 and one has 10 or more. That gives 2 + 2 + 1 + 1 = 6 papers.",
+      "Each line counts works in one range. A paper with three citations this year and eight next year moves to another range. A group can shrink even as the total number of works grows."
+    ],
+    "ja": [
+      "一度も引用されていない研究成果は何件あるでしょうか。何十回も引用されたものはどれくらいあるでしょうか。",
+      "各年の時点で、ある研究成果を引用した他の成果の数を入次数、その成果が引用した他の成果の数を出次数と呼びます。どちらかを選び、0 件も含めて件数の範囲ごとに成果を数えます。分野別では同じ分野の成果間の引用だけを扱います。",
+      "6 本の論文の被引用数が 0、0、1、3、8、25 回だとします。簡単に四つに分けると、0 回が 2 本、1～4 回が 2 本、5～9 回が 1 本、10 回以上が 1 本で、合計は 2＋2＋1＋1＝6 本です。",
+      "各線はその範囲に入る成果の数を示します。今年までに 3 回、翌年までに 8 回引用された論文は別のグループに移ります。全体が増えても、あるグループの件数が減ることがあります。"
+    ]
+  },
+  "power": {
+    "zh": [
+      "被引次数越高，达到这个次数的作品通常越少。减少的速度有没有规律？",
+      "把被引数（入度）和引用数（出度）分开计算。从几个不同的正整数起点试算，每次只看达到起点的作品。至少有 1,000 部作品、5 种不同次数才拟合幂律曲线。选出与实测累计比例最大偏差最小的一组，再固定起点模拟 99 次，看这样的偏差是否常见。",
+      "假设恰好被引 10 次的有 10,000 篇，20 次的有 2,500 篇，40 次的有 625 篇。次数每翻一倍，篇数变成原来的 1/4。因为 1/4＝1/2²，这个例子的幂律指数是 2。",
+      "在拟合范围内，指数越大，极高次数的作品越少见。比较时还要看从多少次开始拟合、包含多少作品以及模拟结果。这个规律只在所选范围内接受了检验，样本不足的年份留空。"
+    ],
+    "en": [
+      "As citation counts rise, fewer works tend to have each exact count. Is there a pattern to that decline?",
+      "Fit citations received and references made separately. Try several positive starting counts. Above or at each cutoff, require at least 1,000 works and five distinct counts. Fit a power law and compare the predicted and observed shares up to each count. Choose the fit with the smallest worst gap. Run 99 simulations at that cutoff to see how common such a gap is.",
+      "Suppose 10,000 papers have exactly 10 citations, 2,500 have 20 and 625 have 40. Each doubling leaves a quarter as many papers. Since 1/4 = 1/2², the exponent is 2.",
+      "A larger exponent means extremely high counts are rarer within the fitted range. Check the cutoff, sample size and simulation results before comparing curves. The test covers only this range. Years with too little data appear as gaps."
+    ],
+    "ja": [
+      "被引用数が多いほど、その回数に当てはまる成果は少なくなる傾向があります。減り方に規則性はあるでしょうか。",
+      "入次数と出次数を別々に調べます。正の整数からいくつかの開始点を試し、その値以上の成果が 1,000 件以上、次数が 5 種類以上ある場合にべき乗則を当てはめます。各次数までの累積割合を実測値と比べ、最大のずれが最も小さい候補を選びます。開始点を固定して 99 回シミュレーションし、そのずれがどの程度起きるかを調べます。",
+      "ちょうど 10 回引用された論文が 10,000 本、20 回が 2,500 本、40 回が 625 本とします。回数が 2 倍になるたびに本数は 1/4 になります。1/4＝1/2² なので、この例の指数は 2 です。",
+      "指数が大きいほど、対象範囲で極端に次数の高い成果はまれです。比較するときは開始点、標本数、シミュレーション結果も確認します。検証したのはこの範囲だけです。標本が足りない年は空欄です。"
+    ]
+  },
+  "reach": {
+    "zh": [
+      "任选两部不同的作品，从第一部沿参考文献一路查下去，有多大机会找到第二部？",
+      "先查直接引用的作品，再逐层查它们的参考文献，直到没有新发现。每个起点找到的同一目标只计一次。用能到达的起点和终点组合数除以所有可能的组合数，正反方向分开算。",
+      "只有 A → B → C 两条引用时，从 A 能找到 B、C，从 B 能找到 C，从 C 找不到其他作品。共 3×2＝6 种有方向的组合，其中 2＋1＋0＝3 种可达，可达率为 3÷6＝50%。",
+      "全网按出度 0、1～9、10～49、50 及以上分组。零组可达数为零，其余各组抽取 16 或 32 个起点，用各组平均可达数乘以组内作品数后相加，估算可达组合总数。请结合标准误看长期趋势，相邻年份的小波动可能来自抽样。"
+    ],
+    "en": [
+      "Pick two different works. How likely are you to find the second by following references from the first?",
+      "Start with direct references, then follow their references one level at a time until no new works appear. Count each destination once per start. Divide reachable pairs by all possible pairs, counting each direction separately.",
+      "With only A → B → C, A reaches B and C, B reaches C and C reaches no other work. Of 3 × 2 = 6 ordered pairs, 2 + 1 + 0 = 3 are reachable. Reachability is 3 ÷ 6 = 50%.",
+      "Group all works by out-degree (0, 1–9, 10–49, 50+). The first group reaches no other works. Sample 16 or 32 starts in each other group. Multiply each group's average number reached by its size and add the results to estimate reachable pairs. Check the standard error. Small annual changes may reflect sampling."
+    ],
+    "ja": [
+      "異なる二つの研究成果を選ぶと、最初の成果から参考文献をたどって次の成果に着く確率はどれくらいでしょうか。",
+      "直接引用した文献から、その文献の参考文献へと順に進み、新しい成果がなくなるまで調べます。同じ出発点から同じ到着点に着く経路が複数あっても 1 組と数えます。向きを区別して、到達できる組数を全組数で割ります。",
+      "引用が A → B → C だけなら、A からは B と C、B からは C に着きます。C からは先に進めません。全 3×2＝6 組のうち 2＋1＋0＝3 組に到達できるので、到達率は 3÷6＝50% です。",
+      "全体を出次数 0、1～9、10～49、50 以上に分けます。0 の群の到達数は 0 です。他の各群から出発点を 16 件または 32 件抽出し、平均到達数に群の件数を掛けて合計し、到達可能な組数を推定します。年ごとの小さな変動には抽出の影響もあるため、標準誤差も確認してください。"
+    ]
+  },
+  "hops": {
+    "zh": [
+      "沿着参考文献能找到目标作品时，走最短的路线平均需要几步？",
+      "沿引用方向每走一次算一步。从每个起点逐层查找，第一次遇到目标时的步数就是最短距离。把所有可达组合的最短距离相加，再除以可达组合数。排除起点自身和到不了的目标。",
+      "在 A → B → C 中，A 到 B 和 B 到 C 各需 1 步，A 到 C 需要 2 步。平均距离为（1＋1＋2）÷3≈1.33 步。如果另有 A → C 的直接引用，平均距离就变成 1 步。",
+      "全网按起点的出度分组抽样，分别按组规模估算总步数和可达组合数，再相除。少数可达组合也可能距离很短，建议同时查看可达率和标准误。抽样可能使个别年份出现较大波动。"
+    ],
+    "en": [
+      "When a work can be reached by following references, how many steps does the shortest route take on average?",
+      "Each citation followed counts as one step. Search one level at a time. The first visit to a destination gives its shortest distance. Sum these distances and divide by the number of reachable pairs, excluding the start itself and unreachable destinations.",
+      "In A → B → C, reaching B from A and C from B takes one step each. Reaching C from A takes two. The average is (1 + 1 + 2) ÷ 3 ≈ 1.33 steps. Add a direct A → C citation and the average falls to one.",
+      "We sample starts by out-degree and use group sizes to estimate total steps and reachable pairs separately before dividing. Even a few reachable pairs can have short paths. Read this estimate alongside reachability and standard error. Sampling can cause large swings in individual years."
+    ],
+    "ja": [
+      "参考文献をたどって目的の成果に着ける場合、最短経路は平均何歩でしょうか。",
+      "引用を一つたどると 1 歩です。近い順に一段ずつ進むと、初めて目的の成果に着いた時の歩数が最短距離です。最短距離の合計を到達できた組数で割ります。出発点自身と到達できない成果は除きます。",
+      "A → B → C なら、A から B と B から C は各 1 歩、A から C は 2 歩です。平均は（1＋1＋2）÷3≒1.33 歩です。A → C の直接引用が加わると平均は 1 歩になります。",
+      "全体では出次数別に出発点を抽出し、各群の規模を使って総歩数と到達可能な組数を別々に推定してから割ります。到達できる組がわずかでも平均距離は短くなり得ます。抽出によって大きく変動する年もあるため、到達率と標準誤差も確認してください。"
+    ]
+  },
+  "cd": {
+    "zh": [
+      "新研究发表后，后来的论文倾向于只引用这项新研究，还是把它和它引用的前人研究一起引用？",
+      "把目标论文记作 B，把它的全部有效参考文献记作 A。从 B 发表的次年起观察五个完整自然年。按论文去重，I 只引 B，J 同时引 B 和至少一篇 A，K 引了至少一篇 A 却没引 B。每篇目标论文的 CD5＝（I－J）÷（I＋J＋K）。没有有效参考文献或分母为零时留空。",
+      "B 在 2020 年发表，就观察 2021～2025 年。若三组分别有 60、20、20 篇论文，CD5＝（60－20）÷（60＋20＋20）＝0.4。若同科同年只有另一篇有效得分为 −0.2，学科均值就是（0.4－0.2）÷2＝0.1。",
+      "越接近 1，后续论文越倾向于只引新研究。越接近 −1，越倾向于新旧同引。接近零也可能因为 K 很大。该指标描述引用习惯，无法单独判断研究质量。横轴按目标作品发表年分组，当前快照最晚显示 2020 年。"
+    ],
+    "en": [
+      "Do later papers cite a new study on its own or alongside the earlier work it builds on?",
+      "Call the study B and its set of valid references A. Over the next five full calendar years, count each later paper once. I cites B alone among these works, J cites B and at least one work in A, and K cites at least one work in A but skips B. CD5 = (I − J) ÷ (I + J + K). Leave the score blank if B has no valid references or the denominator is zero.",
+      "For a 2020 study, look at 2021–2025. With 60, 20 and 20 papers in the three groups, CD5 = (60 − 20) ÷ (60 + 20 + 20) = 0.4. If the only other valid score in that discipline and publication year is −0.2, the mean is (0.4 − 0.2) ÷ 2 = 0.1.",
+      "Near 1, later papers tend to cite the new study alone. Near −1, they cite old and new together. A large K can also bring the score close to zero. Citation patterns alone cannot establish research quality. The horizontal axis groups studies by publication year, ending in 2020 for this snapshot."
+    ],
+    "ja": [
+      "後の論文は新しい研究だけを引用するでしょうか。それとも、その基になった先行研究も一緒に引用するでしょうか。",
+      "対象論文を B、有効な参考文献の集合を A とします。発表の翌年から 5 暦年の論文を重複なく数えます。I は B を引用し A を引用しない論文、J は B と A の少なくとも 1 本を引用する論文、K は A の少なくとも 1 本を引用し B を引用しない論文です。CD5＝（I－J）÷（I＋J＋K）で、有効な参考文献がない場合や分母が 0 の場合は空欄です。",
+      "2020 年発表なら 2021～2025 年を調べます。各群が 60、20、20 本なら CD5＝（60－20）÷（60＋20＋20）＝0.4 です。同じ分野・発表年で他に有効な値が −0.2 の 1 本だけなら、平均は（0.4－0.2）÷2＝0.1 です。",
+      "1 に近いほど新しい研究だけを、−1 に近いほど新旧両方を引用する傾向があります。K が大きくても 0 に近づきます。引用の傾向だけで研究の質は判断できません。横軸は対象論文の発表年で、今回のデータでは 2020 年までです。"
+    ]
+  }
+}
