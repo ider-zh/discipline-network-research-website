@@ -218,8 +218,8 @@
     "category": 2,
     "titles": [
       "跨学科邻居",
-      "Discipline degree",
-      "分野間次数"
+      "Citation neighbors",
+      "引用でつながる分野"
     ],
     "keys": [
       "inDegree",
@@ -228,11 +228,11 @@
     "units": [
       "d"
     ],
-    "aliases": "跨学科比较 入度 出度 分野間比較",
+    "aliases": "跨学科比较 入度 出度 学科邻居 分野間比較 分野間次数 入次数 出次数 discipline degree in-degree out-degree neighbors",
     "notes": [
-      "出度数被引学科，入度数施引学科。排除自身。",
-      "Count distinct other disciplines cited or citing, excluding A itself.",
-      "他分野への引用先数と他分野からの引用元数。自身を除く。"
+      "入度看谁引用我，出度看我引用谁。截至当年，同一外部学科引用一次或多次都只算一个邻居，未选中的学科也参与统计。",
+      "In-degree counts disciplines citing yours. Out-degree counts those you cite. Each other discipline counts once through the selected year, even if it is not plotted.",
+      "入次数は引用元、出次数は引用先の分野数です。選択した年までに引用関係があれば、表示していない分野も含め、他分野を一度ずつ数えます。"
     ],
     "related": [
       "weight",

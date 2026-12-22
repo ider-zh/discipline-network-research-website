@@ -10,7 +10,7 @@
   background: var(--paper);
   color: var(--ink);
   font:
-    14px/1.55 "Segoe UI",
+    16px/1.6 "Segoe UI",
     "Yu Gothic",
     "Microsoft YaHei",
     sans-serif;
@@ -66,7 +66,7 @@
 }
 .languages {
   margin-left: auto;
-  font-size: 13px;
+  font-size: 14px;
   gap: 12px;
 }
 .languages a,
@@ -82,13 +82,13 @@
 .mast kbd {
   padding: 0 6px;
   border: 1px solid var(--rule);
-  font-size: 12px;
+  font-size: 14px;
 }
 .atlas .end {
   justify-content: space-between;
   border-top: 1px solid var(--rule);
-  font-size: 12px;
-  color: #4e6568;
+  font-size: 14px;
+  color: #42595c;
 }
 .directory {
   max-width: 1120px;
@@ -104,7 +104,7 @@
 }
 .atlas .folio {
   font:
-    600 12px "Segoe UI",
+    600 14px "Segoe UI",
     sans-serif;
   letter-spacing: 0.12em;
   color: var(--rust);
@@ -200,7 +200,7 @@
   top: 0;
 }
 .reader aside h3 {
-  font-size: 12px;
+  font-size: 14px;
   text-transform: uppercase;
   letter-spacing: 0.045em;
   color: #546969;
@@ -211,10 +211,10 @@
   gap: 9px;
   align-items: baseline;
   padding: 6px 7px;
-  font-size: 13px;
+  font-size: 14px;
 }
 .reader aside a small {
-  font: italic 12px Georgia;
+  font: italic 14px Georgia;
   color: #657774;
 }
 .reader aside .here {
@@ -232,7 +232,7 @@
   cursor: pointer;
   justify-content: center;
   line-height: 1.35;
-  font-size: 13px;
+  font-size: 14px;
 }
 .reader button:hover {
   color: var(--green);
@@ -259,7 +259,7 @@
 }
 .reader label {
   gap: 7px;
-  font-size: 13px;
+  font-size: 14px;
   cursor: pointer;
 }
 .reader input {
@@ -275,7 +275,7 @@
   margin-left: auto;
 }
 .reader select {
-  font-size: 13px;
+  font-size: 14px;
   padding: 6px 9px;
 }
 .reader .actions {
@@ -304,7 +304,7 @@
 }
 .reader .sheet {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(318px, 32%, 460px);
+  grid-template-columns: minmax(0, 1fr) clamp(340px, 33%, 480px);
   margin: 12px 0;
   background: #fffefa;
   border-block: 2px solid var(--ink);
@@ -322,7 +322,7 @@
 .reader .caption,
 .reader .source,
 .reader .detail {
-  font-size: 12px;
+  font-size: 14px;
   color: #52696b;
 }
 .reader .guide .right,
@@ -333,7 +333,7 @@
   margin: 12px 0;
 }
 .reader .read {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--green);
   min-height: 33px;
 }
@@ -376,7 +376,7 @@
 }
 .reader .rank {
   border-top: 1px solid #dbe1da;
-  min-height: 38px;
+  min-height: 42px;
 }
 .reader .pick {
   flex: 1;
@@ -384,7 +384,7 @@
   justify-content: flex-start;
   text-align: left;
   overflow-wrap: anywhere;
-  min-height: 35px;
+  min-height: 39px;
   gap: 6px;
 }
 .reader .pick span {
@@ -397,12 +397,12 @@
   min-width: 18px;
   text-align: center;
   color: #57696a;
-  font: italic 13px Georgia;
+  font: italic 14px Georgia;
 }
 .reader .pick b {
   margin-left: auto;
   font-variant-numeric: tabular-nums;
-  font-size: 13px;
+  font-size: 14px;
   max-width: 49%;
 }
 .reader .hot {
@@ -415,7 +415,7 @@
 .reader .eye {
   color: #567370;
   min-width: 32px;
-  min-height: 34px;
+  min-height: 40px;
 }
 .reader .table {
   max-height: 430px;
@@ -427,7 +427,7 @@
 }
 .reader th,
 .reader td {
-  font: 13px "Segoe UI";
+  font: 14px "Segoe UI";
   padding: 5px 8px;
   text-align: right;
   border-bottom: 1px solid var(--rule);
@@ -448,7 +448,7 @@
   grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
   gap: 6%;
   margin: 20px 0;
-  font-size: 14px;
+  font-size: 16px;
 }
 .reader .method a {
   display: block;
@@ -554,7 +554,7 @@
     margin-left: 0;
   }
   .reader .rank {
-    min-height: 34px;
+    min-height: 42px;
   }
   .reader article {
     padding: 14px 2.8vw;
@@ -589,10 +589,10 @@
   }
   .languages {
     gap: 6px;
-    font-size: 12px;
+    font-size: 14px;
   }
   .mast nav a {
-    font-size: 13px;
+    font-size: 14px;
     padding: 4px 0;
   }
   .reader h1 {
@@ -600,7 +600,7 @@
     margin: 8px 0;
   }
   .reader .intro {
-    font-size: 13px;
+    font-size: 16px;
     margin-bottom: 6px;
   }
   .reader .controls {
@@ -614,7 +614,7 @@
   .reader label,
   .reader select,
   .reader button {
-    font-size: 12px;
+    font-size: 14px;
   }
   .reader .actions button {
     padding: 6px;
@@ -629,7 +629,7 @@
     margin-right: auto;
   }
   .reader .folio {
-    font-size: 10px;
+    font-size: 14px;
     letter-spacing: 0.05em;
   }
   .reader .pick {
@@ -639,7 +639,7 @@
     max-width: 45%;
   }
   .reader .guide {
-    font-size: 11px;
+    font-size: 14px;
   }
   .reader .table {
     max-height: 230px;
@@ -675,7 +675,7 @@
     flex-wrap: wrap;
   }
   .reader .detail {
-    font-size: 11px;
+    font-size: 14px;
     overflow-wrap: anywhere;
   }
   .reader .controls select {
@@ -687,3 +687,129 @@
     position: static;
   }
 }
+
+/* Keep the reading surface stable across plot, table and pending states. */
+.result small { font-size: 14px; }
+.reader .intro { font-size: 17px; }
+.reader aside a, .reader .pick, .reader .pick b { font-size: 15px; }
+.reader .pick span { line-height: 1.35; }
+.reader .pick b { flex-shrink: 0; }
+.reader .pick em { min-width: 23px; }
+.reader .read { gap: 10px; }
+.reader .read strong { flex: none; }
+.reader .read button { text-align: left; overflow-wrap: anywhere; }
+.reader .guide, .reader .detail { min-height: 23px; }
+.reader .detail, .reader .prior, .reader .source { overflow-wrap: anywhere; }
+.reader .bar > select, .reader label { min-width: 0; max-width: 100%; }
+.reader .equation { padding-block: 16px; }
+.reader .canvas { container-type: inline-size; }
+.reader .sheet-wrap { position: relative; }
+.reader .update {
+  position: sticky;
+  top: 6px;
+  height: 0;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.reader .update > span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: absolute;
+  top: 44px;
+  max-width: 96%;
+  padding: 6px 12px;
+  background: var(--ink);
+  color: white;
+  border-radius: 4px;
+  font-size: 14px;
+  pointer-events: auto;
+}
+.reader .update.error > span { background: #883918; }
+.reader .update button { border: 1px solid currentColor; padding: 4px 10px; }
+.reader .stale .trend, .reader .stale .legend, .reader .stale .table { opacity: .72; }
+.reader .prior { font-weight: 600; color: var(--rust); }
+.reader .skeleton .grid-placeholder {
+  height: 412px;
+  margin-block: 23px 84px;
+  background: repeating-linear-gradient(#e0e6df 0 1px, transparent 1px 20%);
+  border-bottom: 1px solid #e0e6df;
+}
+.reader .skeleton .legend { padding-block: 79px 53px; }
+.reader .skeleton .legend div {
+  height: 42px;
+  border-bottom: 1px solid #e0e6df;
+  background: linear-gradient(to right,#dce6e0 40%,transparent 40% 75%,#dce6e0 75%) center / 90% 12px no-repeat;
+}
+@container (width < 660px) {
+  .reader .skeleton .grid-placeholder { height: 340px; }
+}
+@container (width < 450px) {
+  .reader .skeleton .grid-placeholder { height: 245px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reader .refreshed .trend, .reader .refreshed .legend, .reader .refreshed .table {
+    animation: bring-in 160ms ease-out;
+  }
+  @keyframes bring-in { from { opacity: .72; } to { opacity: 1; } }
+}
+@media (max-width: 700px) {
+  .reader .intro { font-size: 16px; }
+  .reader select, .reader dialog input { font-size: 16px; }
+  .reader .bar { gap: 6px; }
+  .reader .quick { justify-content: flex-start; }
+  .reader .skeleton .legend { padding-block: 76px 54px; }
+  .reader .skeleton .grid-placeholder { margin-bottom: 81px; }
+  .reader .quick .accent { margin-right: 0; }
+  .reader .quick button { padding-inline: 5px; }
+  .reader .controls label:last-child { flex-wrap: wrap; }
+  .reader .controls select { max-width: 100%; }
+  .reader .pick b { max-width: 48%; }
+  .reader .checks { grid-template-columns: 1fr; }
+  .reader .method { line-height: 1.65; }
+}
+@media (max-width: 430px) {
+  .reader article > .bar .folio { display: none; }
+  .reader .quick { display: grid; grid-template-columns: 1fr auto auto auto; }
+  .reader .quick button { padding: 7px 4px; }
+  .reader .pick svg { width: 28px; }
+  .reader .pick em { min-width: 18px; }
+  .reader .legend .pick { padding-inline: 0; }
+  .reader .read { gap: 8px; }
+}
+@media (max-width: 360px) {
+  .reader .quick { grid-template-columns: 1fr 1fr; }
+  .reader .controls select { width: 100%; }
+  .atlas .brandmark { font-size: 17px; }
+  .mast nav { gap: 6px; }
+}
+
+.reader .scope-note { color: #38555b; font-size: 16px; line-height: 1.6; margin: 10px 0; }
+.reader .degree-value { text-align: right; white-space: nowrap; }
+.reader .degree-value span { display: inline-block; color: var(--green); min-width: 58px; font-size: 14px; }
+.reader .actions select { max-width: 100%; }
+.reader .quick:has(> :only-child) { display: flex; }
+.reader .controls label:nth-child(2):last-child { width: auto; margin-left: 0; justify-content: start; }
+.reader .sheet[data-metric="degree"] .trend { margin-top: 10px; }
+.reader .sheet[data-metric="degree"] .pick b { max-width: none; }
+.reader .sheet[data-metric="degree"] .caption { align-items: baseline; }
+@media (max-width: 420px), (min-width: 861px) and (max-width: 1440px) {
+  .reader .degree-value span { display: block; }
+  .reader .sheet[data-metric="degree"] .rank { min-height: 48px; }
+}
+@media (max-height: 810px) {
+  .reader .sheet[data-metric="degree"] .canvas { position: static; }
+}
+
+.reader .breadth-placeholder { height: 105px; margin-top: 23px; background: #edf4ee; }
+.reader .breadth-placeholder + .grid-placeholder { margin-top: 10px; }
+@media (max-width: 700px) {
+  .reader .sheet[data-metric="degree"] .canvas { position: static; }
+}
+
+.reader .reading-guide { line-height: 1.8; overflow-wrap: anywhere; }
+.reader .worked-example { padding: 14px 18px; border-left: 3px solid var(--green); background: #e8eee8; }
+.reader .worked-example strong { color: var(--green); }
+.reader .worked-example p { margin: 4px 0 0; }

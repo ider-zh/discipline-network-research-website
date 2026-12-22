@@ -69,7 +69,7 @@ const option = computed<EChartsCoreOption | undefined>(() => {
         name: node.Label,
         value: Number(node.weight),
         symbolSize: 14 + 38 * (Math.sqrt(Number(node.weight)) - min) / span,
-        label: { show: true, position: "right", fontSize: 11 },
+        label: { show: true, position: "right", fontSize: 14 },
       })),
       links: edges.value.filter((edge) => ids.has(edge.Source) && ids.has(edge.Target)).map((edge) => ({
         source: edge.Source,

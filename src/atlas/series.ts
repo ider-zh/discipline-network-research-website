@@ -9,6 +9,12 @@ export type Index = Awaited<ReturnType<typeof getIndex>>;
 export function label(n: number, name: string, i: number) {
   return (labels as Record<number, string[]>)[n]?.[i] || name;
 }
+export const shapes = [
+  "M-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0",
+  "M-4 -4h8v8h-8Z",
+  "M0 -5L5 4H-5Z",
+  "M0 -6L5 0L0 6L-5 0Z",
+];
 const tint = [
   "#006860",
   "#973363",
@@ -133,6 +139,7 @@ export async function collect(
     while (jobs.length && !signal.aborted) {
       const [path, targets] = jobs.shift()!;
       const data = await loadSeries(base + path + ".json");
+      if (signal.aborted) return;
       for (const { n, key: field, prefix, swapped } of targets) {
         const item = prefix ? (data[prefix] as Record<string, unknown>) : data;
         let context = (scope === "fit" ? item[field] : item) as Row;
@@ -155,7 +162,11 @@ export async function collect(
               ? context[field]
               : (precision[n] as Row)[scope === "fit" ? field + ".alpha" : field];
         }
-        if (source.length !== (m.id === "cd" ? 121 : 127)) throw Error("Invalid annual length");
+        if (
+          !Array.isArray(source) ||
+          source.length !== (m.id === "cd" ? 121 : 127) ||
+          source.some((value) => value !== null && !Number.isFinite(value))
+        ) throw Error("Invalid annual values");
         result.set(n, {
           n,
           key: field,

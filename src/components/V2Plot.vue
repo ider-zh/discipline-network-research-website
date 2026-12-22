@@ -31,11 +31,11 @@ const ticks = computed(() => {
   ).filter((x, i, a) => !i || x !== a[i - 1]);
 });
 const tickLabel = (t: number) => (Number.isInteger(t) ? num(t) : String(+t.toPrecision(3)));
-const left = computed(() => Math.max(48, ...ticks.value.map((t) => tickLabel(t).length * 7.5 + 11)));
+const left = computed(() => Math.max(48, ...ticks.value.map((t) => tickLabel(t).length * 9 + 12)));
 const x = (i: number) => left.value + ((width.value - left.value - 24) * i) / (props.axis.length - 1);
 const y = (value: number) => 222 - (192 * (value - ticks.value[0])) / (ticks.value.at(-1)! - ticks.value[0]);
 const marks = computed(() =>
-  width.value < 480 ? [0, 60, props.axis.length - 1] : [0, 25, 50, 75, 100, props.axis.length - 1],
+  width.value - left.value < 155 ? [0, props.axis.length - 1] : width.value < 480 ? [0, 60, props.axis.length - 1] : [0, 25, 50, 75, 100, props.axis.length - 1],
 );
 const paths = computed(() =>
   props.series.map((s) => {
@@ -138,13 +138,13 @@ svg {
 }
 text {
   fill: #596671;
-  font-size: 11px;
+  font-size: 14px;
 }
 .readout {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 22px;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.6;
   font-variant-numeric: tabular-nums;
 }

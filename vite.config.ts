@@ -8,7 +8,7 @@ export default defineConfig({
     apply: "serve",
     configureServer(server) {
       server.middlewares.use((req, _res, next) => {
-        if (req.url?.startsWith("/data/openalex/20261014-v2-rc2d8/")) {
+        if (req.url?.startsWith("/data/openalex/20261014-v2-rc2d8/") || req.url?.startsWith("/data/openalex/neighbors-20261014-v2-rc2d8/")) {
           req.url = "/.openalex-cache" + req.url;
         }
         next();

@@ -1,0 +1,162 @@
+{
+  "works": {
+    "zh": [
+      "截至这一年，OpenAlex 收录的作品中有多少已经发表？",
+      "按发表年逐年累加，每个作品编号只计一次。没有引用关系的作品也算在内。发表年份不明的作品单独统计。",
+      "假设 1999 年底已有 100 部作品，2000 年发表 120 部，2001 年又发表 150 部。2001 年底就有 100 + 120 + 150 = 370 部。",
+      "曲线越陡，这段时间发表并被收录的作品越多。数据库补录早期文献也会改变历史曲线。"
+    ],
+    "en": [
+      "How many works in OpenAlex had been published by this year?",
+      "Add works in order of publication year. Count each ID once, including works with no citations in either direction. Keep works with unknown years separate.",
+      "Suppose there were 100 works by the end of 1999. Another 120 appeared in 2000 and 150 in 2001. The total at the end of 2001 is 100 + 120 + 150 = 370.",
+      "A steeper line means more works published in that period appear in the dataset. Adding older publications to OpenAlex can change earlier points."
+    ],
+    "ja": [
+      "OpenAlex に収録された研究成果のうち、この年までに発表されたものは何件あるでしょうか。",
+      "発表年の順に、同じ ID を一度だけ数えて足し合わせます。引用関係のない成果も含めます。発表年が不明なものは別に集計します。",
+      "1999 年末までに 100 件あり、2000 年に 120 件、2001 年に 150 件発表されたとします。2001 年末には 100 + 120 + 150 = 370 件になります。",
+      "傾きが急なほど、その時期に発表されて収録された成果が多いことを示します。古い文献が後から収録されると、過去の値も変わります。"
+    ]
+  },
+  "links": {
+    "zh": [
+      "截至这一年，作品之间已经建立了多少条引用关系？",
+      "A 引用 B，就从 A 向 B 画一支箭头。两部作品都符合筛选条件且都已发表时才计入。同方向的重复箭头只计一次，作品指向自己的箭头不计。",
+      "A 引用 B 和 C，B 也引用 C，共有 3 条箭头。后来 D 引用了 A 和 B，总数变成 3 + 2 = 5 条。",
+      "用累计引用数除以累计作品数，就能知道平均每部作品引用了多少部网络中的作品。"
+    ],
+    "en": [
+      "How many citation links had formed between works by this year?",
+      "Draw an arrow from A to B when A cites B. Count it once both works pass the filters and have been published. Count repeated arrows in the same direction once and ignore arrows from a work to itself.",
+      "A cites B and C, and B cites C. That gives 3 arrows. When D cites A and B, the total rises to 3 + 2 = 5.",
+      "Divide total links by total works to find how many other works in the network each work cites on average."
+    ],
+    "ja": [
+      "この年までに研究成果の間に何本の引用関係ができたでしょうか。",
+      "A が B を引用したら、A から B に矢印を引きます。両方が絞り込み条件を満たし、発表済みになった時点で数えます。同じ向きの重複は 1 本とし、同じ成果に戻る矢印は除きます。",
+      "A が B と C を引用し、B も C を引用すると、矢印は 3 本です。その後 D が A と B を引用すると、合計は 3 + 2 = 5 本になります。",
+      "累積引用数を累積研究成果数で割ると、1 件の成果がこのネットワーク内の他の成果を平均何件引用しているかが分かります。"
+    ]
+  },
+  "added": {
+    "zh": [
+      "这一年新增了多少部作品、多少条引用关系？",
+      "分别用年末累计作品数和累计引用数减去上年末对应的数值。起始年 1900 年也要扣除 1899 年底已有的数量。",
+      "作品从 100 部增加到 120 部，引用从 80 条增加到 110 条。今年新增 120 − 100 = 20 部作品、110 − 80 = 30 条引用。",
+      "曲线下降表示新增量减少，累计量仍可能上升。2026 年只统计到 10 月 14 日，与完整年份比较时要留意。"
+    ],
+    "en": [
+      "How many works and citation links were added this year?",
+      "Subtract the previous year-end total from this year's total, separately for works and links. For 1900, subtract everything already present at the end of 1899.",
+      "Works rise from 100 to 120 and links from 80 to 110. The increases are 120 − 100 = 20 works and 110 − 80 = 30 links.",
+      "A falling line means fewer additions. The total can still grow. Data for 2026 run only through 14 October, so the year is incomplete."
+    ],
+    "ja": [
+      "この年に研究成果と引用関係はどれだけ増えたでしょうか。",
+      "成果数と引用数について、それぞれ年末の累積値から前年末の累積値を引きます。最初の 1900 年も、1899 年末までの分を差し引きます。",
+      "成果が 100 件から 120 件に、引用が 80 件から 110 件に増えた場合、増加分は成果が 120 − 100 = 20 件、引用が 110 − 80 = 30 件です。",
+      "線が下がっても、増加分が減っただけで累積値は増え続けることがあります。2026 年は 10 月 14 日までの集計です。"
+    ]
+  },
+  "types": {
+    "zh": [
+      "研究论文、综述、图书等不同类型的作品，各自积累了多少？",
+      "按 OpenAlex 记录的作品类型分组。每组分别累加截至该年已经发表的作品。选择某个学科时，只在该学科内统计。",
+      "上年末有 60 篇研究论文和 15 篇综述。今年新增 8 篇研究论文和 2 篇综述，两条曲线分别达到 68 篇和 17 篇。",
+      "比较各条曲线可以了解不同成果形式的增长速度。早期文献的收录完整程度可能因类型而异。"
+    ],
+    "en": [
+      "How many articles, reviews, books and other types of work had appeared by this year?",
+      "Group works by the type recorded in OpenAlex. Within each group, add all works published by that year. A discipline line counts only works in that discipline.",
+      "Last year ended with 60 articles and 15 reviews. Adding 8 articles and 2 reviews brings the two lines to 68 and 17.",
+      "Compare the lines to see which types grew faster. Coverage of older publications may differ by type."
+    ],
+    "ja": [
+      "論文、総説、書籍など、種類ごとに何件の成果が蓄積されたでしょうか。",
+      "OpenAlex に記録された種類ごとに、この年までに発表された成果を足し合わせます。分野別の線では、その分野に属する成果を数えます。",
+      "前年末に論文が 60 件、総説が 15 件あり、今年それぞれ 8 件と 2 件増えると、累積値は論文 68 件、総説 17 件です。",
+      "線の傾きから種類ごとの増え方を比較できます。古い文献の収録状況は種類によって異なる場合があります。"
+    ]
+  },
+  "coverage": {
+    "zh": [
+      "有多少部作品能确定学科？其中多少部同时属于多个学科？",
+      "在所选分类层级，数一数每部作品有几个不同的学科标签。至少有一个就计入已分类作品，至少有两个还会计入多学科作品。",
+      "4 部作品分别有 1、2、3、0 个标签。已分类的有 3 部，其中 2 部属于多个学科。覆盖率为 3 ÷ 4 = 75%。",
+      "图中显示作品部数。多学科作品已包含在已分类作品中，两者相加会重复计数。分类规则也会影响覆盖范围。"
+    ],
+    "en": [
+      "How many works have a known discipline, and how many span several?",
+      "Count each work's distinct labels at the selected level. One or more puts it in the classified group. Two or more also puts it in the multidisciplinary group.",
+      "Four works have 1, 2, 3 and 0 labels. Three are classified, including two multidisciplinary works. Coverage is 3 ÷ 4 = 75%.",
+      "The chart shows counts. Adding the two groups would count multidisciplinary works twice. Classification rules also affect coverage."
+    ],
+    "ja": [
+      "分野が分かる成果は何件あり、そのうち複数の分野に属するものは何件あるでしょうか。",
+      "選択した階層で、各成果についた異なる分野ラベルを数えます。1 つ以上なら分類済み、2 つ以上なら複数分野の成果にも数えます。",
+      "4 件の成果のラベル数が順に 1、2、3、0 個なら、分類済みは 3 件、うち複数分野は 2 件です。分類済みの割合は 3 ÷ 4 = 75% です。",
+      "グラフは件数を示します。両方を足すと複数分野の成果を二重に数えてしまいます。分類規則によっても対象範囲は変わります。"
+    ]
+  },
+  "classified": {
+    "zh": [
+      "有多少条引用能看出双方各自属于哪些学科？",
+      "逐条检查引用箭头。只要两端的作品在所选层级都至少有一个学科标签，这条箭头就计一次。",
+      "物理学作品 A 引用了数学作品 B、未分类作品 C 和兼属数学与化学的作品 D。3 条引用中，A → B 和 A → D 可以分类，共 2 条。",
+      "即使 D 属于两个学科，A → D 在这里也只算一条。缺少标签的作品越多，可用于学科分析的引用就可能越少。"
+    ],
+    "en": [
+      "For how many citations can we identify disciplines at both ends?",
+      "Check each arrow. Count it once if the citing and cited works each have at least one discipline label at the selected level.",
+      "Physics work A cites B in mathematics, C with no label and D in both mathematics and chemistry. Two of the 3 links qualify, A → B and A → D.",
+      "D has two labels, but A → D counts once here. Missing labels can limit how many links we can use to study disciplines."
+    ],
+    "ja": [
+      "引用する側とされる側の両方で分野が分かる引用は何件あるでしょうか。",
+      "矢印を 1 本ずつ調べます。選んだ階層で両端の成果にそれぞれ 1 つ以上の分野ラベルがあれば、1 件と数えます。",
+      "物理学の A が数学の B、未分類の C、数学と化学に属する D を引用しました。3 件のうち分類できるのは A → B と A → D の 2 件です。",
+      "D にラベルが 2 つあっても、ここでは A → D は 1 件です。ラベルが欠けると、分野の分析に使える引用が減ることがあります。"
+    ]
+  },
+  "population": {
+    "zh": [
+      "每个学科有多少部作品？哪些学科增长得快？",
+      "作品每属于一个学科，就给该学科加 1。同一作品在同一学科只计一次。用今年累计数减去去年累计数，就得到年度新增量。",
+      "A 属于物理学，B 属于数学和物理学，C 属于数学和计算机科学。物理学和数学各有 2 部，计算机科学有 1 部。",
+      "全计数法让每个相关学科都能完整计入跨学科作品。因此 3 部作品会产生 2 + 2 + 1 = 5 次学科归属。"
+    ],
+    "en": [
+      "How many works belong to each discipline, and which disciplines are growing faster?",
+      "Give each discipline a full count of one for every work that belongs to it. Count a work once within each discipline. Subtract last year's total to find annual additions.",
+      "A belongs to physics, B to mathematics and physics, and C to mathematics and computer science. Physics and mathematics each have 2 works, and computer science has 1.",
+      "With full counting, a shared work contributes to each relevant discipline. Three works therefore give 2 + 2 + 1 = 5 discipline memberships."
+    ],
+    "ja": [
+      "各分野に研究成果は何件あり、どの分野が速く伸びているでしょうか。",
+      "成果が属する分野ごとに 1 件を加えます。同じ分野では同じ成果を一度だけ数えます。累積値から前年の累積値を引くと年間の増加分が分かります。",
+      "A は物理学、B は数学と物理学、C は数学と計算機科学に属します。物理学と数学は各 2 件、計算機科学は 1 件です。",
+      "この数え方では、複数の分野に属する成果を各分野で 1 件ずつ数えます。成果は 3 件でも、分野別の延べ件数は 2 + 2 + 1 = 5 件です。"
+    ]
+  },
+  "internal": {
+    "zh": [
+      "一个学科的作品之间发生了多少条引用？",
+      "比较每条引用两端的学科标签。双方每共有一个学科，就给该学科增加一条内部引用。相邻两年累计数之差就是年度新增量。",
+      "A 属于物理学和数学，B 属于物理学，C 属于化学。A 引用 B 和 C，只有 A → B 的两端都属于物理学。2 条引用中，物理学内引用有 1 条。",
+      "作品多的学科通常有更多机会形成内部引用。判断一个学科多大程度上依赖本学科，还要结合学科规模和跨学科引用量。"
+    ],
+    "en": [
+      "How many citations connect works within the same discipline?",
+      "Compare the labels at both ends of each citation. Add one internal link to every discipline they share. Subtract the previous year's total to find annual additions.",
+      "A belongs to physics and mathematics, B to physics and C to chemistry. A cites B and C. Only A → B links two physics works, so 1 of the 2 links counts within physics.",
+      "Larger disciplines have more opportunities for internal links. Consider discipline size and citations to other disciplines when judging reliance on work from the same discipline."
+    ],
+    "ja": [
+      "同じ分野の成果どうしで何件の引用があるでしょうか。",
+      "引用の両端にある分野ラベルを比べ、共通する各分野に内部引用を 1 件加えます。累積値の前年差が年間の増加分です。",
+      "A は物理学と数学、B は物理学、C は化学に属します。A が B と C を引用すると、両端が物理学に属するのは A → B だけです。引用 2 件のうち物理学内の引用は 1 件です。",
+      "成果の多い分野ほど内部引用の機会も増えます。同じ分野の研究にどの程度依存するかを考えるときは、分野の規模や他分野への引用数も参考にしてください。"
+    ]
+  }
+}

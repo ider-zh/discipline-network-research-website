@@ -43,5 +43,5 @@ const descriptions = {
 .snapshots { display:flex; flex-wrap:wrap; gap:clamp(14px,3vw,44px); border-bottom:1px solid #d2d7d5; margin-bottom:28px }
 .snapshots a { padding:8px 0 12px; border-bottom:3px solid transparent; color:#59636a; font-weight:600; text-decoration:none }
 .snapshots .selected { color:#076c5a; border-color:currentColor }
-@media(max-width:500px) { .snapshots a { font-size:13px } }
+@media(max-width:500px) { .snapshots a { font-size:14px } }
 </style>

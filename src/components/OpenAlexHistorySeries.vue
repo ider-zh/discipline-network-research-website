@@ -96,12 +96,12 @@ select { background:var(--paper); color:var(--ink); border:1px solid var(--line)
 table { width:100%; border-collapse:collapse; margin:16px 0; font-size:15px; font-variant-numeric:tabular-nums }
 th,td { border-bottom:1px solid var(--line); padding:13px 0 13px 10px; text-align:right }
 th:first-child { text-align:left; padding-left:0; overflow-wrap:anywhere }
-thead { border-top:2px solid #087865; color:#526171; font-size:13px }
+thead { border-top:2px solid #087865; color:#526171; font-size:14px }
 .actions { font-size:14px; color:#076c5a }
 .actions :deep(a) { border-bottom:1px solid }
 p { margin:0; color:#795014; font-size:14px }
 @media(max-width:620px) {
-  table { font-size:13px }
+  table { font-size:14px }
   th,td { padding-left:6px }
   h2 { font-size:17px }
   .control.grow { min-width:0; width:100%; flex:auto }
