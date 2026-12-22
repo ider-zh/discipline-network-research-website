@@ -20,9 +20,7 @@ export default defineConfig({
   },
   build: {
     // Isolate lazy modules from earlier HTML responses cached at asset URLs.
-    rollupOptions: {
-      output: { chunkFileNames: "assets/atlas/[name]-[hash].js" },
-    },
+    assetsDir: "assets/reader-v3",
     sourcemap: false,
     target: "es2020",
   },
